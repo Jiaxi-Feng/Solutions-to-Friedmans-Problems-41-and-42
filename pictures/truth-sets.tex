@@ -1,0 +1,51 @@
+\begingroup
+\centering
+\definecolor{truthink}{RGB}{174,73,11}
+\begin{tikzpicture}[
+    x=1cm,y=1cm,font=\small,
+    dot/.style={circle,inner sep=0pt,minimum size=3.9pt,fill=black,outer sep=.55pt},
+    rel/.style={-{Stealth[length=3.8pt,width=3.2pt]},line width=.53pt},
+    mutual/.style={{Stealth[length=3.8pt,width=3.2pt]}-{Stealth[length=3.8pt,width=3.2pt]},line width=.53pt},
+    pair/.style={ellipse,draw=diagramblue,line width=.6pt,fill=diagramblue!6,inner sep=0pt,minimum height=7mm,minimum width=23mm},
+    lit/.style={draw=truthink,line width=.9pt,fill=orange!19},
+    ann/.style={inner sep=1.5pt},
+    base/.style={text=diagramblue,inner sep=1pt},
+    rule/.style={draw=black!21,line width=.36pt}
+]
+    \draw[rule] (2.36,-.51) -- (2.36,2.82);
+    \draw[rule] (7.08,-.51) -- (7.08,2.82);
+    \foreach \panel/\shiftx in {1/0,2/4.72,3/9.44}{
+        \begin{scope}[xshift=\shiftx cm]
+            \node[pair,minimum width=29mm] at (0,.08) {};
+            \coordinate (r) at (-.88,.08);
+            \coordinate (s) at (.88,.08);
+            \coordinate (u) at (0,1.29);
+            \coordinate (a) at (-.98,2.53);
+            \coordinate (b) at (.98,2.53);
+            \ifnum\panel=1
+                \foreach \z in {s,a}{\draw[lit] (\z) circle[radius=5.4pt];}
+            \else
+                \ifnum\panel=2
+                    \draw[lit] (b) circle[radius=5.4pt];
+                \else
+                    \draw[lit] (a) circle[radius=5.4pt];
+                \fi
+            \fi
+            \foreach \z in {r,s,u,a,b}{\node[dot] (pt\z) at (\z) {};}
+            \draw[mutual,shorten >=4pt,shorten <=4pt] (ptr) -- (pts);
+            \draw[rel,shorten <=4pt] (ptr) -- (ptu);
+            \draw[rel,shorten <=4pt] (pts) -- (ptu);
+            \draw[rel,shorten >=4pt] (ptu) -- (pta);
+            \draw[rel,shorten >=4pt] (ptu) -- (ptb);
+            \node[left=4pt of pta] {$e_a$};
+            \node[right=4pt of ptb] {$e_b$};
+            \node[right=3pt of ptu] {$u$};
+            \node[below=8pt of ptr] {$r$};
+            \node[below=8pt of pts] {$s$};
+        \end{scope}
+    }
+    \node[base] at (0,-1.02) {$V(p)=\{s,e_a\}$};
+    \node[base] at (4.72,-1.02) {$\sem{Np}^{\F_K,V}=\{e_b\}$};
+    \node[base] at (9.44,-1.02) {$\sem{\top\to p}^{\F_K,V}=\{e_a\}$};
+\end{tikzpicture}\par
+\endgroup

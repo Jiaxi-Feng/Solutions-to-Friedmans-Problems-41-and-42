@@ -1,0 +1,551 @@
+% !TeX root = ../main.tex
+By Lemma~\ref{lem:components}(1), we may choose as target an admissible model $(\F_K,V)$ with a specified root $x$.
+Indeed, a point of support $X$ generates the same subframe as $o_X$.
+We shall construct the formulas $\theta_U$ of Theorem~\ref{thm:representation} for all admissible $U\subseteq W_K$.
+
+As in Section~\ref{sec:modal}, the map $h$ will be determined in two steps.
+Two source points with the same support have the same successors.
+By the bounded morphism condition, their images must also have the same successors and hence the same support.
+We first determine this support and then decide which point with that support to use.
+
+For each $u\in K$ we shall construct an implication $\mu_u$ to express that $u$ is absent from the support of the image.
+Why express absence?
+To show that $u$ is present we then need only find one successor at which the antecedent of $\mu_u$ holds and its consequent fails.
+
+Omit empty stages of $K$ and denote the remaining stages by $1,\ldots,m$ in order.
+If $x$ is marked, then $m\ge1$ and $x=s_{m,K_{m-1}}$.
+Indeed, $\supp(x)=K$, so \eqref{eq:down} forces the stage to be the last one and its indexing set to contain all of $K_{m-1}$.
+
+\subsection{Colors of Endpoints}\label{sec:colors}
+
+We again color the source endpoints, now using the vertices of $K$ as colors.
+We want $a\in E$ to belong to the support of $h(w)$ iff $w$ accesses an endpoint of color $a$.
+One restriction on the colors comes from Definition~\ref{def:admissible}(b).
+If we use a marked source point to represent a point of stage $i$, we want the endpoint of its anchor to have color $a_i$.
+
+Choose distinct letters $q_1,\ldots,q_m,q_*$.
+These letters may occur in the formulas to which we apply $\sigma$, since substitution is simultaneous.
+Let $\gamma:=\top$ if $x$ is marked and $\gamma:=Nq_*$ if $x$ is ordinary.
+For $1\le i\le m$ define
+$$\eta_i:=\gamma\wedge q_i\wedge\bigwedge_{i<j\le m}Nq_j.$$
+An empty conjunction denotes $\top$ and an empty disjunction denotes $\bot$.
+The choice of $\gamma$ ensures that $v_{\Val}(\gamma)=0$ when $x$ is ordinary and $v_{\Val}(\gamma)=1$ when $x$ is marked.
+Indeed, $Nq_*$ fails in a one-point model with $q_*$ true.
+We shall use this distinction in Lemma~\ref{lem:root}.
+For now we use the last conjunct.
+If a point satisfies $\eta_i$, none of its successors satisfies $q_j$ for $j>i$.
+By reflexivity at most one $\eta_i$ can hold at a point.
+
+An endpoint satisfying $\eta_i$ must have color $a_i$.
+For the remaining endpoints we can use the same choice of Boolean rows as in Section~\ref{sec:tests}, since $N$ acts as Boolean negation at an endpoint.
+Choose $k\ge1$ with $2^k\ge|E|$ and distinct additional letters $t_1,\ldots,t_k$.
+Partition $\{0,1\}^k$ into nonempty sets $A_a$ indexed by $a\in E$.
+For $\vec u=(u_1,\ldots,u_k)\in\{0,1\}^k$ let
+$$\delta_{\vec u}:=\bigwedge_{u_j=1}t_j\wedge\bigwedge_{u_j=0}Nt_j.$$
+At an endpoint, $\delta_{\vec u}$ holds exactly when the truth values of $t_1,\ldots,t_k$ are $u_1,\ldots,u_k$.
+The formula for color $a$ is
+$$\chi_a:=\bigvee_{a_i=a}\eta_i\ \vee\ \left(\bigwedge_{i=1}^mN\eta_i\wedge\bigvee_{\vec u\in A_a}\delta_{\vec u}\right).$$
+
+Fix a source model $(\F_P,V')$.
+Use $E'$, $a'_b$, $\JJ'_b$, and $d'_{b,D}$ for its vertices, anchors, families of downsets, and new elements, respectively.
+We use primes also for its points, as in $o'_X$, $e'_c$, and $s'_d$.
+In the proofs below, $w\models\alpha$ abbreviates $\F_P,V',w\models\alpha$.
+
+Each endpoint $e'_c$ satisfies exactly one $\chi_a$.
+Let $\kappa(c):=a$ for this $a$, and define
+$$H_0(X):=\{\kappa(c)\mid c\in X\cap E'\}\qquad(X\in\Idl^+(P)).$$
+For $a\in E$ let $\mu_a:=N\chi_a$.
+If $\supp(w)=X$, Lemma~\ref{lem:truth}(2) gives
+$$w\models\mu_a\iff a\notin H_0(X).$$
+
+An ordinary point satisfying $\eta_i$ must pass $\eta_i$ to every accessible endpoint.
+At a marked point we can require this only of the endpoint of its anchor.
+
+\begin{lemma}\label{lem:colors}
+    Let $1\le i\le m$.
+    \begin{enumerate}
+        \item
+        If $o'_X\models\eta_i$, then $H_0(X)=\{a_i\}$.
+        \item
+        If $s'_{b,D}\models\eta_i$, then $\kappa(a'_b)=a_i$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    The truth set of $\eta_i$ is admissible by Lemma~\ref{lem:truth}(1).
+    In (1), every $e'_c$ with $c\in X\cap E'$ satisfies $\eta_i$.
+    In (2), $e'_{a'_b}$ satisfies $\eta_i$.
+    In either case each indicated endpoint has color $a_i$ by the definition of $\chi_{a_i}$.
+\end{proof}
+
+\subsection{The Other Elements of a Support}\label{sec:absence}
+
+Suppose $w\models\eta_i$ and $w$ accesses endpoints of at least two colors.
+By Lemma~\ref{lem:colors}, $w$ must be marked.
+To decide whether we can map it to a point of stage $i$, we must also check which elements of $K_{i-1}$ have already been included.
+
+Suppose the formulas $\mu_u$ have been defined for all $u\in K_{i-1}$.
+For $J\subseteq K_{i-1}$ let
+$$C_{i-1}(J):=\bigwedge_{u\in K_{i-1}\setminus J}\mu_u.$$
+This formula requires every element of $K_{i-1}$ outside $J$ to be absent.
+To require that the elements already present lie in some member of $\JJ_i$, define
+$$\xi_i:=\eta_i\wedge\bigvee_{J\in\JJ_i}C_{i-1}(J).$$
+For $L\in\JJ_i$, we want $d_{i,L}$ to be present precisely when some successor satisfies $\xi_i$ and no element of $L$ is absent there.
+Thus, the formula for its absence is
+\begin{equation}\label{eq:mu}
+    \mu_{d_{i,L}}:=\xi_i\to\bigvee_{u\in L}\mu_u.
+\end{equation}
+Since $L\subseteq K_{i-1}$, this completes the recursion.
+
+All the $\mu_u$ are implications.
+Their truth values therefore depend only on the support of the point at which they are evaluated.
+For $X\in\Idl^+(P)$ and $0\le i\le m$ define
+$$H_i(X):=\{u\in K_i\mid o'_X\not\models\mu_u\}.$$
+For $i=0$ this is exactly the set of colors defined above.
+Let $H:=H_m$.
+We have $H_i(X)=H(X)\cap K_i$, and for $\supp(w)=X$,
+\begin{equation}\label{eq:absence}
+    w\models\mu_u\iff u\notin H(X)\qquad(u\in K).
+\end{equation}
+In particular, $w\models C_{i-1}(J)$ iff $H_{i-1}(X)\subseteq J$.
+Also, $X\subseteq Y$ implies $H(X)\subseteq H(Y)$, since a witness to the failure of $\mu_u$ at $o'_X$ is accessible from $o'_Y$.
+
+For $H(X)$ to be a support it must be a downset.
+To verify this, we identify the witnesses to the failure of \eqref{eq:mu}.
+For a source element $d\in P\setminus E'$ we say that $d$ is \textit{active at stage $i$} if
+$$s'_d\models\xi_i\quad\text{and}\quad |H_0(\dn d)|\ge2.$$
+At most one stage has this property.
+For such a $d$ let $J_d:=H_{i-1}(\dn d)$.
+
+\begin{lemma}\label{lem:absence}
+    The map $H$ sends nonempty downsets of $P$ to nonempty downsets of $K$ and preserves finite nonempty unions.
+    More precisely, for $X\in\Idl^+(P)$ and $1\le i\le m$ the following hold.
+    \begin{enumerate}
+        \item
+        For every $d\in P\setminus E'$ active at $i$, $J_d\in\JJ_i$.
+        \item
+        For $L\in\JJ_i$,
+        $$d_{i,L}\in H(X)\iff\exists d\in X\setminus E'\,(d\text{ is active at }i\ \wedge\ L\subseteq J_d).$$
+        \item
+        $H_i(X)$ is a nonempty downset of $K_i$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    We proceed by induction on $i$.
+    The initial set $H_0(X)$ is a nonempty subset of the antichain $E$, hence a downset.
+    Also, $H_0$ preserves unions by definition.
+    This proves the lemma if $m=0$, since then $H=H_0$.
+    Suppose $H_{i-1}(Y)$ is a nonempty downset of $K_{i-1}$ for every $Y\in\Idl^+(P)$.
+    \begin{enumerate}
+        \item
+        Suppose $d=d'_{b,D}$ is active at $i$.
+        By the induction hypothesis, $J_d$ is a downset of $K_{i-1}$.
+        By Lemma~\ref{lem:colors}(2), $a_i=\kappa(a'_b)\in J_d$.
+        Moreover, $|J_d\cap E|=|H_0(\dn d)|\ge2$.
+        Since $s'_d\models\xi_i$, some $J\in\JJ_i$ contains $J_d$.
+        Definition~\ref{def:posets}(1) gives $J_d\in\JJ_i$.
+
+        \item
+        By \eqref{eq:mu} and \eqref{eq:absence},
+        \begin{align*}
+            d_{i,L}\in H(X)
+            &\iff o'_X\not\models\mu_{d_{i,L}}\\
+            &\iff \exists y\in R_P(o'_X)\,
+                (y\models\xi_i\ \wedge\ L\subseteq H_{i-1}(\supp(y)))\\
+            &\iff \exists d\in X\setminus E'\,
+                (d\text{ is active at }i\ \wedge\ L\subseteq J_d).
+        \end{align*}
+        For the last equivalence, recall that $L$ contains at least two vertices.
+        Hence, Lemma~\ref{lem:colors}(1) excludes an ordinary witness $y$.
+        A marked point $s'_d$ belongs to $R_P(o'_X)$ iff $d\in X$.
+
+        \item
+        If $d_{i,L}\in H_i(X)$, choose $d$ as in (2).
+        Since $\dn d\subseteq X$,
+        $$L\subseteq J_d=H_{i-1}(\dn d)\subseteq H_{i-1}(X).$$
+        For $L'\in\JJ_i$ with $L'\subseteq L$, the same $d$ witnesses $d_{i,L'}\in H_i(X)$.
+        By \eqref{eq:down}, $\dn d_{i,L}\subseteq H_i(X)$.
+        The same inclusion for elements of $H_{i-1}(X)$ follows from the induction hypothesis, since no later element lies below an earlier one.
+        Moreover, $H_0(X)\subseteq H_i(X)$, so $H_i(X)$ is nonempty.
+    \end{enumerate}
+    To finish the proof, observe that in (2) a witness $d$ belongs to $X_1\cup X_2$ iff it belongs to at least one of $X_1,X_2$.
+    Thus, $H(X_1\cup X_2)=H(X_1)\cup H(X_2)$, as required.
+\end{proof}
+
+\subsection{Choosing the Image of a Point}\label{sec:map}
+
+For every $X\in\Idl^+(P)$, $H(X)$ is a nonempty downset of $K$ by Lemma~\ref{lem:absence} and the definition of $H_0$.
+Thus, we can always map $o'_X$ to $o_{H(X)}$.
+For $d$ active at $i$ we want to map $s'_d$ to $s_{i,J_d}$.
+This requires $H(\dn d)=\dn d_{i,J_d}$.
+
+Let $d=d'_{b,D}$ be active at stage $i$.
+The set $J_d$ records the part of $H(\dn d)$ in $K_{i-1}$.
+We first show that this part is already determined by $D$.
+
+\begin{lemma}\label{lem:principal}
+    If $d=d'_{b,D}$ is active at $i$, then $J_d=H_{i-1}(D)$ and $H(\dn d)=\dn d_{i,J_d}$.
+\end{lemma}
+
+\begin{proof}
+    By \eqref{eq:down}, each element of $(\dn d)\setminus D$ has the form $d'=d'_{b,D'}$ with $D'\subseteq D$.
+    Since $s'_d\models\xi_i$, admissibility gives $s'_{d'}\models\xi_i$.
+    Hence, none of these elements is active at a stage other than $i$.
+    Removing them changes neither the vertices nor the witnesses in Lemma~\ref{lem:absence}(2) for stages below $i$.
+    Thus, $J_d=H_{i-1}(\dn d)=H_{i-1}(D)$.
+
+    Since $s'_d\models\eta_i$, no successor of $s'_d$ satisfies $q_j$ for $j>i$.
+    Consequently, no element of $\dn d$ is active at a later stage.
+    If $e\in\dn d$ is active at $i$, then $J_e\subseteq J_d$ by monotonicity.
+    As $d$ itself is active at $i$, Lemma~\ref{lem:absence}(2) gives
+    \begin{align*}
+        H(\dn d)
+        &=J_d\cup\{d_{i,L}\mid L\in\JJ_i,\ L\subseteq J_d\}\\
+        &=\dn d_{i,J_d}.
+    \end{align*}
+\end{proof}
+
+We can now define $h:W_P\to W_K$ by
+$$h(w):=\begin{cases}
+    s_{i,J_d} & \text{if }w=s'_d\text{ and }d\text{ is active at }i,\\
+    o_{H(\supp(w))} & \text{otherwise.}
+\end{cases}$$
+Lemma~\ref{lem:principal} gives $\supp(h(w))=H(\supp(w))$ in both cases.
+Since $H$ is monotone,
+$$wR_Pv\ \Longrightarrow\ H(\supp(v))\subseteq H(\supp(w))\ \Longrightarrow\ h(w)R_Kh(v).$$
+Thus, $h[R_P(w)]\subseteq R_K(h(w))$.
+
+\subsection{Finding a Preimage of Each Successor}\label{sec:lift}
+
+Suppose $X=\supp(w)$ and $d_{i,L}\in H(X)$.
+Lemma~\ref{lem:absence}(2) gives an active $d=d'_{b,D}\in X$ with $L\subseteq J_d$.
+The point $s'_d$ maps to $s_{i,J_d}$, which may differ from $s_{i,L}$.
+We must find a restriction $D'\subseteq D$ for which $H_{i-1}(D')=L$ and $D'\in\JJ'_b$.
+
+The first condition need not imply the second.
+Even at the first stage, choosing a preimage of each color in $L$ may leave out the anchor.
+
+\begin{example}\label{ex:anchor}
+    Let $E=\{a,b,c\}$ and $E'=\{u,v,w,z\}$.
+    Use one stage in each partially ordered set, with anchors $a$ and $u$, respectively, and include all permitted indexing sets.
+    Choose $x=s_{1,E}$ as the target root.
+    Make $q_1$ true precisely at $e'_u$ and all marked source points.
+    Choose the other letters so that
+    $$\kappa(u)=\kappa(v)=a,\qquad\kappa(w)=b,\qquad\kappa(z)=c.$$
+    This is possible since $q_1$ is false at $e'_v,e'_w,e'_z$.
+    Since $E\in\JJ_1$, every marked source point satisfies $\xi_1$.
+    The arrows indicate the colors of the vertices.
+
+    \input{pictures/anchor.tex}
+
+    Let $L=\{a,b\}$.
+    We have $H_0(\{v,w\})=L$, but $\{v,w\}\notin\JJ'_1$ because it omits $u$.
+    Adding $u$ preserves the set of colors.
+    Thus, $D':=\{u,v,w\}\in\JJ'_1$ and $H_0(D')=L$.
+    Hence, $h(s'_{1,D'})=s_{1,L}$.
+\end{example}
+
+In later stages $L$ can itself contain elements adjoined at earlier stages.
+We use induction to find a preimage for each of them before adding the anchor.
+
+\begin{lemma}\label{lem:lift}
+    Let $X\in\Idl^+(P)$ and $u\in H(X)$.
+    There is a $v\in X$ such that $H(\dn v)=\dn u$.
+    If $u=d_{i,L}$, we may choose $v$ active at $i$ with $h(s'_v)=s_{i,L}$.
+\end{lemma}
+
+\begin{proof}
+    We use induction on the stage of $u$, proving the assertion for all $X$ at once.
+    If $u\in E$, choose $v\in X\cap E'$ with $\kappa(v)=u$.
+    Then $H(\dn v)=\{u\}=\dn u$.
+
+    Let $u=d_{i,L}$ and suppose the assertion holds for every $t\in K_{i-1}$.
+    By Lemmas~\ref{lem:absence}(2) and~\ref{lem:principal}, there is a $d=d'_{b,D}\in X$ active at $i$ with
+    $$L\subseteq J_d=H_{i-1}(D)\subseteq H(D).$$
+    For each $t\in L$, apply the induction hypothesis with $D$ in place of $X$.
+    Choose $v_t\in D$ with $H(\dn v_t)=\dn t$ and let
+    $$D':=\{a'_b\}\cup\bigcup_{t\in L}\dn v_t.$$
+
+    Each $\dn v_t$ lies in $D$, and $a'_b$ is a vertex of $D$.
+    Hence, $D'\subseteq D$ is a downset of the poset just before stage $b$.
+    By Lemma~\ref{lem:colors}(2), $\kappa(a'_b)=a_i$.
+    Hence,
+    \begin{align*}
+        H(D')
+        &=H(\{a'_b\})\cup\bigcup_{t\in L}H(\dn v_t) &&\text{by Lemma~\ref{lem:absence}}\\
+        &=\{a_i\}\cup\bigcup_{t\in L}\dn t &&\text{by the choice of the }v_t\\
+        &=L &&\text{since }a_i\in L\text{ and }L\in\Idl(K).
+    \end{align*}
+    In particular, $|D'\cap E'|\ge|H_0(D')|=|L\cap E|\ge2$.
+    Thus, $D'\in\JJ'_b$ by Definition~\ref{def:posets}(1).
+
+    Let $v:=d'_{b,D'}$.
+    Then $v\le d$, so $v\in X$.
+    Since $\xi_i$ has an admissible truth set, $s'_d\models\xi_i$ implies $s'_v\models\xi_i$.
+    Since $H_0(\dn v)=H_0(D')$ contains at least two colors, $v$ is active at $i$.
+    Lemma~\ref{lem:principal} now gives
+    $$J_v=H_{i-1}(D')=L,\qquad H(\dn v)=\dn d_{i,L}=\dn u.$$
+    By definition, $h(s'_v)=s_{i,L}$.
+\end{proof}
+
+Every downset is the union of the principal downsets of its elements.
+Since $H$ preserves unions, we can now pass from one element of a support to the entire support.
+
+\begin{proposition}\label{prop:bounded}
+    For every source model $(\F_P,V')$ and every $w\in W_P$,
+    $$h[R_P(w)]=R_K(h(w)).$$
+\end{proposition}
+
+\begin{proof}
+    The inclusion from left to right was proved in Section~\ref{sec:map}.
+    Let $X=\supp(w)$ and $y\in R_K(h(w))$.
+    Then $\supp(y)\subseteq H(X)$.
+
+    If $y=s_{i,L}$, then $d_{i,L}\in H(X)$.
+    Lemma~\ref{lem:lift} gives $v\in X\setminus E'$ with $h(s'_v)=y$.
+    Since $v\in X$, we have $wR_Ps'_v$.
+
+    If $y=o_Y$, choose for each $u\in Y$ a $v_u\in X$ as in Lemma~\ref{lem:lift}.
+    Let $X':=\bigcup_{u\in Y}\dn v_u$.
+    Then $X'\subseteq X$ and
+    $$H(X')=\bigcup_{u\in Y}H(\dn v_u)=\bigcup_{u\in Y}\dn u=Y.$$
+    Hence, $wR_Po'_{X'}$ and $h(o'_{X'})=y$.
+\end{proof}
+
+We can see the equality in Proposition~\ref{prop:bounded} in the two models of Examples~\ref{ex:five} and~\ref{ex:stages}.
+The marked point representing a given target point need not have been added at the same stage.
+
+\begin{example}\label{ex:successors}
+    Let $x=s$ in $\F_K$ and choose $q_1=q$.
+    In $\F_P$ let $V'(q)=\{s'_g,s'_f,e'_a\}$ as in Example~\ref{ex:stages}.
+    Use one additional letter $t$, false everywhere, with $A_a=\{(1)\}$ and $A_b=\{(0)\}$.
+    Since $\eta_1$ is equivalent to $q$, the endpoints $e'_a,e'_b$ have colors $a,b$, respectively.
+    Also, $C_0(E)=\top$, so $\xi_1$ is equivalent to $q$.
+    Hence, precisely $f$ and $g$ are active at stage $1$ of the target.
+    Both $s'_f$ and $s'_g$ map to $s$.
+
+    \input{pictures/successors.tex}
+
+    In particular, $R_P(s'_f)$ contains just five points.
+    Their images exhaust $R_K(s)$ even though $s'_f$ is not a root of $\F_P$.
+\end{example}
+
+\subsection{A Map onto the Target}\label{sec:onto}
+
+If all the source endpoints have the same color, $h$ maps every point to a single endpoint.
+Theorem~\ref{thm:representation}(1) requires an onto map for just one source.
+By Proposition~\ref{prop:bounded}, a map sending a root to a root is onto.
+We therefore seek a source with $H(P)=K$.
+
+\begin{lemma}\label{lem:onto}
+    For each $Y\in\Idl^+(K)$ there is a source model $(\F_P,V')$ with $H(P)=Y$.
+    In particular, some source model satisfies $h[W_P]=W_K$.
+\end{lemma}
+
+\begin{proof}
+    Let $\ell(Y):=\min\{i\mid 0\le i\le m,\ Y\subseteq K_i\}$.
+    We use induction on $|Y|$, requiring also that $q_*$ and every $q_j$ with $j>\ell(Y)$ be false everywhere.
+    This leaves $q_j$ available when we come to stage $j$.
+
+    If $|Y|=1$, then $Y=\{a\}$ for a vertex $a$.
+    Use a single source vertex.
+    Make $q_*$ and all the $q_j$ false and choose the values of $t_1,\ldots,t_k$ from $A_a$.
+    The only endpoint has color $a$, so $H(P)=\{a\}$.
+
+    Let $M$ be the set of maximal elements of $Y$.
+    If $|M|\ge2$, then $Y=\bigcup_{u\in M}\dn u$, with $\dn u\subsetneq Y$ for each $u\in M$.
+    By induction choose a source with underlying partially ordered set $P^u$ for each $\dn u$.
+    Form their disjoint union $P$ as in Lemma~\ref{lem:components}.
+    Keep the given valuations on the components and make all letters false at the remaining points, which are ordinary.
+    Truth of each $\mu_t$ on a component is unchanged.
+    By Lemma~\ref{lem:absence},
+    $$H(P)=\bigcup_{u\in M}H(P^u)=\bigcup_{u\in M}\dn u=Y.$$
+    The additional requirement holds since $\ell(\dn u)\le\ell(Y)$.
+
+    It remains to consider $Y=\dn d_{i,J}$.
+    Since $J\subsetneq Y$ and $\ell(J)<i$, choose by induction a source with underlying set $Q$ such that $H(Q)=J$ and $q_*,q_i,\ldots,q_m$ are false everywhere.
+    We need an endpoint of color $a_i$ at which $q_i$ is true.
+    To leave the valuation on $\F_Q$ unchanged, adjoin a fresh isolated vertex $c$ and let $D:=Q\cup\{c\}$.
+    Add a final stage $b$ with anchor $c$ and all permitted downsets of $D$.
+    In particular, $D\in\JJ'_b$.
+    Let $d:=d'_{b,D}$, so the resulting partially ordered set is $P=\dn d$.
+
+    Keep the valuation on $\F_Q$.
+    Make $q_i$ the only true letter at $e'_c$ and at every new marked point.
+    Make all letters false at the remaining new ordinary points.
+    This valuation is admissible by Definition~\ref{def:admissible}, and $q_*$ and all $q_j$ with $j>i$ are false everywhere.
+    Hence, $\eta_i$ holds at $e'_c$ and at all the new marked points.
+    It follows that $\kappa(c)=a_i$ and no element of $P\setminus D$ is active at any stage other than $i$.
+
+    Consequently, by Lemma~\ref{lem:absence}(2) and preservation of truth on $\F_Q$,
+    \begin{align*}
+        H_{i-1}(\dn d)
+        &=H_{i-1}(D)\\
+        &=H_{i-1}(Q)\cup H_{i-1}(\{c\})\\
+        &=J\cup\{a_i\}=J.
+    \end{align*}
+    Thus, $s'_d\models C_{i-1}(J)$ and $s'_d\models\xi_i$.
+    Since $|H_0(\dn d)|=|J\cap E|\ge2$, $d$ is active at $i$.
+    By Lemma~\ref{lem:principal}, $H(P)=\dn d_{i,J}=Y$.
+
+    Taking $Y=K$, we obtain $h(o'_P)=o_K$.
+    Proposition~\ref{prop:bounded} gives $h[W_P]=h[R_P(o'_P)]=R_K(o_K)=W_K$.
+\end{proof}
+
+\subsection{Formulas for Admissible Sets}\label{sec:formulas}
+
+It remains to describe $h^{-1}(U)$ by a formula for each admissible $U$.
+We cannot simply repeat the definition of $\theta_z$ in Section~\ref{sec:modal}.
+If a formula is true at an ordinary point, it is true at every successor.
+Likewise, truth at $s_{i,J}$ entails truth at $e_{a_i}$ and at all $s_{i,L}$ with $L\subseteq J$.
+But if $z\in U$, all the points required by admissibility already belong to $U$.
+Thus, a formula for $z$ may include those points as well.
+
+For $Y\subseteq K$ let $C(Y):=\bigwedge_{u\in K\setminus Y}\mu_u$.
+By \eqref{eq:absence} and the definition of $h$,
+$$\F_P,V',w\models C(Y)\iff\supp(h(w))\subseteq Y.$$
+For an ordinary point this inclusion is all we need.
+For a marked point of stage $i$ we also require $\xi_i$.
+For $z\in W_K$ define
+$$\lambda_z:=\begin{cases}
+    C(Y) & \text{if }z=o_Y,\\
+    \xi_i\wedge C(\dn d_{i,J}) & \text{if }z=s_{i,J}.
+\end{cases}$$
+For $U\subseteq W_K$ let
+$$\theta_U:=\bigvee_{z\in U}\lambda_z.$$
+
+\begin{lemma}\label{lem:formula}
+    For every admissible $U\subseteq W_K$ and every source model $(\F_P,V')$,
+    $$\sem{\theta_U}^{\F_P,V'}=h^{-1}(U).$$
+\end{lemma}
+
+\begin{proof}
+    Fix $w\in W_P$ and let $X:=\supp(w)$.
+    In this proof we evaluate formulas in $(\F_P,V')$.
+
+    $(\supseteq)$ Suppose $h(w)\in U$.
+    We have $w\models C(\supp(h(w)))$.
+    If $h(w)=s_{i,J}$, then $w=s'_d$ for some $d$ active at $i$, so $w\models\xi_i$ as well.
+    In either case $w\models\lambda_{h(w)}$, whence $w\models\theta_U$.
+
+    $(\subseteq)$ Suppose $w\models\lambda_z$ for some $z\in U$.
+    If $z=o_Y$, then $H(X)\subseteq Y$.
+    Hence, $h(w)\in R_K(o_Y)\subseteq U$ by Definition~\ref{def:admissible}(a).
+
+    Suppose $z=s_{i,J}$.
+    Then $w\models\xi_i$ and $H(X)\subseteq\dn d_{i,J}$.
+    If $|H_0(X)|\ge2$, Lemma~\ref{lem:colors}(1) implies that $w=s'_d$ for some $d$ active at $i$.
+    Now $h(w)=s_{i,J_d}$ and
+    $$J_d=H(X)\cap K_{i-1}\subseteq(\dn d_{i,J})\cap K_{i-1}=J.$$
+    Thus, $h(w)\in U$ by Definition~\ref{def:admissible}(b).
+
+    If $|H_0(X)|=1$, Lemma~\ref{lem:colors} gives $H_0(X)=\{a_i\}$.
+    Every element of $K\setminus E$ has at least two vertices below it.
+    Since $H(X)$ is a downset, $H(X)=\{a_i\}$.
+    Hence, $h(w)=e_{a_i}\in U$, again by Definition~\ref{def:admissible}(b).
+\end{proof}
+
+\subsection{The Value at the Chosen Root}\label{sec:root}
+
+Lemma~\ref{lem:formula} determines where $\theta_U$ holds in each source model.
+We still need its value under $v_{\Val}$.
+The source constructed in Lemma~\ref{lem:onto} will rule out all disjuncts indexed by points other than roots.
+
+\begin{lemma}\label{lem:root}
+    For every admissible $U\subseteq W_K$,
+    $$v_{\Val}(\theta_U)=1\iff x\in U.$$
+\end{lemma}
+
+\begin{proof}
+    Choose a source with $H(P)=K$ by Lemma~\ref{lem:onto}.
+    For each $u\in K$, \eqref{eq:absence} gives $\F_P,V',o'_P\not\models\mu_u$.
+    Since $\mu_u$ is an implication, \eqref{eq:v} gives $v_{\Val}(\mu_u)=0$.
+    Therefore,
+    $$v_{\Val}(C(Y))=1\iff K\setminus Y=\varnothing\iff Y=K.$$
+    In particular, $v_{\Val}(\lambda_{o_K})=1$, and $v_{\Val}(\lambda_z)=0$ whenever $z$ is not a root.
+
+    Suppose first that $x=o_K$.
+    Then $\gamma=Nq_*$, so $v_{\Val}(\gamma)=0$ by Section~\ref{sec:colors}.
+    Since $\gamma$ is a conjunct of each $\eta_i$, all the $\xi_i$ have value $0$.
+    Thus, $o_K$ is the only $z$ with $v_{\Val}(\lambda_z)=1$.
+
+    Now suppose $x=s_{m,K_{m-1}}$.
+    Since $\gamma=\top$ and $v_{\Val}(q_m)=1$, we have $v_{\Val}(\eta_m)=1$.
+    Moreover, $K_{m-1}\in\JJ_m$, so the disjunction defining $\xi_m$ contains the empty conjunction $C_{m-1}(K_{m-1})$.
+    Hence, $v_{\Val}(\lambda_x)=v_{\Val}(\xi_m)=1$.
+    The only roots are $o_K$ and $x$.
+    By Definition~\ref{def:admissible}(a), $o_K\in U$ implies $x\in U$.
+    Consequently,
+    \begin{align*}
+        v_{\Val}(\theta_U)=1
+        &\iff o_K\in U\text{ or }x\in U\\
+        &\iff x\in U.\qedhere
+    \end{align*}
+\end{proof}
+
+We have now verified both conditions of Theorem~\ref{thm:representation} for the assignment in which all letters are true.
+It remains to apply the classification in Section~\ref{sec:classification}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2)]
+    Lemma~\ref{lem:agreement} gives the hypotheses of Lemma~\ref{lem:sound}.
+    For each target $(\F_K,V)$ and root $x$, let $\sigma p:=\theta_{V(p)}$.
+    Proposition~\ref{prop:bounded} and Lemmas~\ref{lem:onto} and~\ref{lem:formula} give condition (1) of Theorem~\ref{thm:representation}.
+    Lemma~\ref{lem:root} gives condition (2).
+    Thus, $v_{\Val}$ is a solution.
+
+    Let $J:=J_{v_{\Val}}$.
+    Since $S_{v_{\Val}}=\Prop$, Theorem~\ref{thm:classification}(2) gives a solution $v_S$ with $J_{v_S}=J$ for each nonempty $S\subseteq\Prop$.
+    These solutions are distinct since $S_{v_S}=S$.
+    There are $2^{\aleph_0}$ nonempty subsets of $\Prop$ and at most $2^{\aleph_0}$ assignments on the countable language $\Lang_0$.
+\end{proof}
+
+In Example~\ref{ex:truth-sets} the marked root satisfies $p$ and falsifies $\Box p$.
+We can now see explicitly how one replacement for $p$ reproduces both values.
+
+\begin{example}\label{ex:replacement}
+    Choose the marked root $x=s$ of Example~\ref{ex:truth-sets}, so $V(p)=\{s,e_a\}$.
+    Here $E=\{a,b\}$, $K=E\cup\{d_{1,E}\}$ and $\JJ_1=\{E\}$.
+    Let $q:=q_1$ and choose one additional letter $t$.
+    Give an endpoint color $b$ if both $q$ and $t$ are false, and color $a$ otherwise.
+    Omitting the empty disjunction gives $\chi_b=Nq\wedge Nt$.
+
+    Let $d:=d_{1,E}$.
+    Since $C_0(E)=C(K)=\top$, we may omit the redundant conjuncts $\top$ in the following calculation.
+    \begin{align*}
+        \sigma p&=\lambda_s\vee\lambda_{e_a}\\
+        &=(\xi_1\wedge C(K))\vee C(\{a\})\\
+        &=q\vee(\mu_b\wedge\mu_d),
+    \end{align*}
+    where $\mu_b=N(Nq\wedge Nt)$ and $\mu_d=q\to(\mu_a\vee\mu_b)$.
+    Since $v_{\Val}(q)=1$, we have $v_{\Val}(\sigma p)=1$.
+    In a one-point model with $q,t$ both false, $\mu_b$ and $\sigma p$ are false.
+    Hence, $v_{\Val}(\sigma(\top\to p))=0$ by \eqref{eq:v}.
+    For any nonempty $S$, choose $\tau$ by Lemma~\ref{lem:change} so that $v_S(\tau\alpha)=v_{\Val}(\alpha)$ for all $\alpha$.
+    Then $\tau\sigma$ reproduces the same two values under $v_S$, even if $p\notin S$.
+\end{example}
+
+\subsection{Which Substitutions Preserve Truth?}\label{sec:symmetry}
+
+The construction made use of special letters to name the points of a model.
+Does the resulting solution distinguish any of the letters?
+For $v_{\Val}$, even a substitution that identifies two letters and leaves the others unchanged preserves truth.
+
+\begin{corollary}\label{cor:symmetry}
+    Friedman's four conditions admit a set $T$ containing every letter and closed under every substitution of letters for letters.
+    For every letter $p$, we have $p\to\Box p\notin T$.
+    In particular, $T$ is invariant under every permutation of the letters, yet $T$ is not closed under arbitrary substitution and $\IPC\nsubseteq T$.
+\end{corollary}
+
+\begin{proof}
+    In fact, for any solution $v$ in $\Lang_0$ and any substitution $\sigma$,
+    $$\sigma[T_v]\subseteq T_v\iff\sigma[S_v]\subseteq T_v.$$
+    Necessity follows from $S_v\subseteq T_v$.
+    For sufficiency, use induction on formulas.
+    The hypothesis handles letters, the truth tables handle $\bot,\wedge,\vee$, and Lemma~\ref{lem:stable}(1) handles implications.
+
+    Let $T:=T_{v_{\Val}}$.
+    Since $\Prop\subseteq T$, every map of letters to letters preserves truth.
+    For a permutation apply this also to its inverse.
+    The remaining assertions follow from Lemma~\ref{lem:empty}.
+\end{proof}

@@ -1,0 +1,90 @@
+\begingroup
+\centering
+\definecolor{truthink}{RGB}{174,73,11}
+\begin{tikzpicture}[
+    x=1cm,y=1cm,font=\small,
+    dot/.style={circle,inner sep=0pt,minimum size=3.9pt,fill=black,outer sep=.55pt},
+    rel/.style={-{Stealth[length=3.8pt,width=3.2pt]},line width=.53pt},
+    mutual/.style={{Stealth[length=3.8pt,width=3.2pt]}-{Stealth[length=3.8pt,width=3.2pt]},line width=.53pt},
+    pair/.style={ellipse,draw=diagramblue,line width=.6pt,fill=diagramblue!6,inner sep=0pt,minimum height=7mm,minimum width=23mm},
+    lit/.style={draw=truthink,line width=.9pt,fill=orange!19},
+    ann/.style={inner sep=1.5pt},
+    base/.style={text=diagramblue,inner sep=1pt},
+    rule/.style={draw=black!21,line width=.36pt}
+]
+    \tikzset{selected/.style={draw=diagramblue,line width=.56pt,dash pattern=on 3pt off 2.2pt,rounded corners=6pt,fill=diagramblue!2}}
+    \begin{scope}
+        \path[selected] (-2.37,5.62) -- (2.38,5.62) -- (4.05,3.25) --
+            (4.05,2.04) -- (-.015,2.04) -- (-.015,3.03) -- (-.74,3.95) -- (-2.37,4.65) -- cycle;
+        \node[pair,draw=black!35,fill=black!3] at (0,0) {};
+        \node[pair,draw=black!35,fill=black!3] at (-2.1,2.68) {};
+        \node[pair] at (2.1,2.68) {};
+        \coordinate (rg) at (-.64,0);
+        \coordinate (sg) at (.64,0);
+        \coordinate (Y) at (0,1.36);
+        \coordinate (rd) at (-2.74,2.68);
+        \coordinate (sd) at (-1.46,2.68);
+        \coordinate (rf) at (1.46,2.68);
+        \coordinate (sf) at (2.74,2.68);
+        \coordinate (E) at (0,4);
+        \coordinate (ea) at (-1.16,5.14);
+        \coordinate (eb) at (1.16,5.14);
+        \foreach \z in {ea,sf,sg}{\draw[lit] (\z) circle[radius=5.35pt];}
+        \foreach \z in {rg,sg,Y,rd,sd,rf,sf,E,ea,eb}{\node[dot] (p\z) at (\z) {};}
+        \draw[mutual,black!46] (prd) -- (psd);
+        \draw[mutual,shorten >=4pt] (prf) -- (psf);
+        \draw[mutual,black!46,shorten >=4pt] (prg) -- (psg);
+        \draw[rel,black!46] (prg) -- (pY);
+        \draw[rel,black!46,shorten <=4pt] (psg) -- (pY);
+        \foreach \z in {rd,sd}{
+            \draw[rel,black!46] (pY) -- (p\z);
+            \draw[rel,black!46] (p\z) -- (pE);
+        }
+        \draw[rel,black!46] (pY) -- (prf);
+        \draw[rel] (prf) -- (pE);
+        \draw[rel,black!46,shorten >=4pt] (pY) -- (psf);
+        \draw[rel,shorten <=4pt] (psf) -- (pE);
+        \draw[rel,shorten >=4pt] (pE) -- (pea);
+        \draw[rel] (pE) -- (peb);
+        \node[left=4pt of pea] {$e'_a$};
+        \node[right=4pt of peb] {$e'_b$};
+        \node[right=6pt of pE,yshift=2pt] {$o'_E$};
+        \node[left=14pt of prd] {$o'_{\dn d}$};
+        \node[right=14pt of psd] {$s'_d$};
+        \node[left=14pt of prf] {$o'_{\dn f}$};
+        \node[right=14pt of psf] {$s'_f$};
+        \node[left=7pt of pY,yshift=-2pt] {$o'_{P\setminus\{g\}}$};
+        \node[left=14pt of prg] {$o'_P$};
+        \node[right=14pt of psg] {$s'_g$};
+        \node[base] at (-2.72,4.02) {$R_P(s'_f)$};
+        \node[base] at (0,-.83) {$\F_P$};
+    \end{scope}
+    \draw[-{Stealth[length=5pt]},line width=.87pt,diagramblue] (4.25,3.87) -- node[above=2pt] {$h$} (5.64,3.87);
+    \begin{scope}[xshift=8.38cm]
+        \path[selected] (-2.34,2.04) rectangle (2.34,5.62);
+        \node[pair] at (0,2.68) {};
+        \coordinate (a) at (-1.16,5.14);
+        \coordinate (b) at (1.16,5.14);
+        \coordinate (u) at (0,4);
+        \coordinate (r) at (-.64,2.68);
+        \coordinate (s) at (.64,2.68);
+        \foreach \z in {s,a}{\draw[lit] (\z) circle[radius=5.35pt];}
+        \foreach \z in {r,s,u,a,b}{\node[dot] (pt\z) at (\z) {};}
+        \draw[mutual,shorten >=4pt] (ptr) -- (pts);
+        \draw[rel] (ptr) -- (ptu);
+        \draw[rel,shorten <=4pt] (pts) -- (ptu);
+        \draw[rel,shorten >=4pt] (ptu) -- (pta);
+        \draw[rel] (ptu) -- (ptb);
+        \node[left=4pt of pta] {$e_a$};
+        \node[right=4pt of ptb] {$e_b$};
+        \node[right=5pt of ptu] {$u$};
+        \node[left=14pt of ptr] {$r$};
+        \node[right=14pt of pts] {$s$};
+        \node[base] at (0,1.55) {$R_K(s)=W_K$};
+        \node at (0,.87) {$h(o'_{\dn f})=r,\quad h(s'_f)=s$};
+        \node at (0,.27) {$h(o'_E)=u$};
+        \node at (0,-.25) {$h(e'_a)=e_a,\quad h(e'_b)=e_b$};
+        \node[base] at (0,-.83) {$\F_K$};
+    \end{scope}
+\end{tikzpicture}\par
+\endgroup

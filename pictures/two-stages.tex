@@ -1,0 +1,75 @@
+\begingroup
+\centering
+\definecolor{truthink}{RGB}{174,73,11}
+\begin{tikzpicture}[
+    x=1cm,y=1cm,font=\small,
+    dot/.style={circle,inner sep=0pt,minimum size=3.9pt,fill=black,outer sep=.55pt},
+    rel/.style={-{Stealth[length=3.8pt,width=3.2pt]},line width=.53pt},
+    mutual/.style={{Stealth[length=3.8pt,width=3.2pt]}-{Stealth[length=3.8pt,width=3.2pt]},line width=.53pt},
+    pair/.style={ellipse,draw=diagramblue,line width=.6pt,fill=diagramblue!6,inner sep=0pt,minimum height=7mm,minimum width=23mm},
+    lit/.style={draw=truthink,line width=.9pt,fill=orange!19},
+    ann/.style={inner sep=1.5pt},
+    base/.style={text=diagramblue,inner sep=1pt},
+    rule/.style={draw=black!21,line width=.36pt}
+]
+    \draw[rule] (3.03,-.45) -- (3.03,5.47);
+    \begin{scope}
+        \node[dot] (A) at (-1.11,.86) {};
+        \node[dot] (B) at (1.11,.86) {};
+        \node[dot] (D) at (-1.11,2.74) {};
+        \node[dot] (F) at (1.11,2.74) {};
+        \node[dot] (G) at (0,4.48) {};
+        \draw[semithick] (A) -- (D) -- (G) -- (F) -- (B);
+        \draw[semithick] (A) -- (F);
+        \draw[semithick,preaction={draw=white,line width=3pt}] (B) -- (D);
+        \node[below=2pt of A] {$a$};
+        \node[below=2pt of B] {$b$};
+        \node[left=1.2pt of D] {$d=d_{1,E}$};
+        \node[right=1.2pt of F] {$f=d_{2,E}$};
+        \node[above=3pt of G] {$g=d_{2,K}$};
+        \node at (0,-.08) {$a_1=a_2=a$};
+        \node[base] at (0,-.92) {$P=K\cup\{f,g\}$};
+    \end{scope}
+    \begin{scope}[xshift=7.56cm]
+        \node[pair] at (0,0) {};
+        \node[pair] at (-2.1,2.68) {};
+        \node[pair] at (2.1,2.68) {};
+        \coordinate (rg) at (-.64,0);
+        \coordinate (sg) at (.64,0);
+        \coordinate (Y) at (0,1.36);
+        \coordinate (rd) at (-2.74,2.68);
+        \coordinate (sd) at (-1.46,2.68);
+        \coordinate (rf) at (1.46,2.68);
+        \coordinate (sf) at (2.74,2.68);
+        \coordinate (E) at (0,4);
+        \coordinate (ea) at (-1.16,5.14);
+        \coordinate (eb) at (1.16,5.14);
+        \foreach \z in {ea,sf,sg}{\draw[lit] (\z) circle[radius=5.35pt];}
+        \foreach \z in {rg,sg,Y,rd,sd,rf,sf,E,ea,eb}{\node[dot] (p\z) at (\z) {};}
+        \draw[mutual] (prd) -- (psd);
+        \draw[mutual,shorten >=4pt] (prf) -- (psf);
+        \draw[mutual,shorten >=4pt] (prg) -- (psg);
+        \draw[rel] (prg) -- (pY);
+        \draw[rel,shorten <=4pt] (psg) -- (pY);
+        \foreach \z in {rd,sd,rf}{
+            \draw[rel] (pY) -- (p\z);
+            \draw[rel] (p\z) -- (pE);
+        }
+        \draw[rel,shorten >=4pt] (pY) -- (psf);
+        \draw[rel,shorten <=4pt] (psf) -- (pE);
+        \draw[rel,shorten >=4pt] (pE) -- (pea);
+        \draw[rel] (pE) -- (peb);
+        \node[left=4pt of pea] {$e'_a$};
+        \node[right=4pt of peb] {$e'_b$};
+        \node[right=6pt of pE,yshift=2pt] {$o'_E$};
+        \node[left=14pt of prd] {$o'_{\dn d}$};
+        \node[right=14pt of psd] {$s'_d$};
+        \node[left=14pt of prf] {$o'_{\dn f}$};
+        \node[right=14pt of psf] {$s'_f$};
+        \node[left=7pt of pY,yshift=-2pt] {$o'_{P\setminus\{g\}}$};
+        \node[left=14pt of prg] {$o'_P$};
+        \node[right=14pt of psg] {$s'_g$};
+        \node[base] at (0,-.92) {$\F_P\qquad V'(q)=\{s'_g,s'_f,e'_a\}$};
+    \end{scope}
+\end{tikzpicture}\par
+\endgroup

@@ -1,0 +1,65 @@
+% !TeX root = ../main.tex
+Suppose an implication is true just in case every substitution that makes its antecedent true also makes its consequent true.
+If we know which implications are true, can we tell which propositional letters are true?
+
+In Problem~41, Friedman asked whether this test, together with the usual truth conditions for falsity, conjunction and disjunction, determines a unique set of true formulas \cite[p.~118]{Friedman1975}.
+He added that any such set must properly contain intuitionistic propositional logic.
+What would this imply about the letters?
+Consider the intuitionistic theorem $p\to(\top\to p)$, where $\top$ abbreviates $\bot\to\bot$.
+The consequent $\top\to p$ is false since we can replace $p$ by $\bot$.
+If $p$ is true, the identity substitution already makes the antecedent true and the consequent false.
+Thus, a single true letter would already give a counterexample to Friedman's observation.
+
+If the set of true formulas is closed under uniform substitution, no letter can be true.
+Much of the work on this question assumes such closure.
+For the corresponding problem with primitive negation, Prucnal proved that closure under substitution is equivalent to the inclusion of intuitionistic logic \cite[Lemma~1]{Prucnal1979}.
+He also proved that Medvedev's logic of finite problems is the greatest intermediate logic satisfying the conditions \cite[Corollary~4 and Theorem~2]{Prucnal1979}.
+The additional assumption of closure is explicit in \textcite[p.~153, n.~2]{Vio2023} and is discussed by \textcite{Jerabek2018}.
+With this assumption one asks whether Medvedev's logic is the only structurally complete intermediate logic with the disjunction property \cite[p.~70]{Wojtylak2004}.
+We consider the four conditions as stated by Friedman.
+Our constructions leave the uniqueness question for intermediate logics open \cite[Problem~6.5]{AlmeidaKnudstorp2026}.
+
+What if we fix the truth values of the letters first?
+On the substitutional interpretation of necessity, a formula is necessary just in case it is true under every substitution.
+This interpretation goes back to McKinsey's work on Bolzano's account of logical truth \cite[\S4.1]{BaconFine2024}.
+In Problem~42, Friedman asked whether two distinct Boolean truth assignments can satisfy this condition while making every letter true \cite[p.~118]{Friedman1975}.
+Prucnal constructed one such assignment \cite[\S3]{Prucnal1979}.
+Bacon and Fine proved existence for any prescribed values of the letters and conjectured uniqueness for each choice \cite[Theorem~4.3.8 and Conjecture~4.3.2]{BaconFine2024}.
+In an earlier paper we gave two assignments for each choice \cite[Theorem~3.1]{FengZhang2026}.
+
+How can a construction for necessity help us with implication?
+In the presence of Boolean negation, the substitution test for $\varphi\to\psi$ says that $\neg\varphi\vee\psi$ is necessary.
+One might therefore try to use one of the two Boolean assignments and simply discard the formulas containing Boolean negation.
+But what if every substitution that makes the antecedent true and the consequent false uses Boolean negation?
+This can happen even when the implication itself contains no Boolean negation.
+In fact, we give an implication that is false under every solution in the larger language and true under every solution in the smaller one.
+
+We use the same method to construct solutions in the two languages.
+We first decide which implications are true by testing them in finite models.
+If a point makes the antecedent true and the consequent false, we must find a single substitution that reproduces both values.
+To do so, we replace each letter by a formula describing the points at which the letter is true.
+Without Boolean negation we cannot always describe the individual points.
+We therefore restrict the sets of points at which a letter may be true so that each such set can still be described by a formula.
+
+We obtain two nonuniqueness results.
+First, under Friedman's four conditions we can keep every implication fixed and choose any nonempty set of letters to be true.
+This gives continuum many solutions, each of which omits an intuitionistic theorem.
+Second, for substitutional necessity we can fix the truth value of every letter and still obtain two assignments that disagree on whether Grzegorczyk's formula is necessary.
+
+The paper is organized as follows.
+Section~\ref{sec:languages} introduces the two languages and relates substitutional implication to necessity.
+Section~\ref{sec:classification} determines how the values of the letters may vary when the true implications are fixed.
+Section~\ref{sec:representation} gives a criterion for a class of finite models to determine a solution.
+We apply it first to necessity in Section~\ref{sec:modal} and then to implication without Boolean negation in Sections~\ref{sec:implication} and~\ref{sec:supports}.
+
+\paragraph{History of the proofs and use of ChatGPT.}
+We first obtained the result on necessity.
+In comparing the frames for $\mathsf{S4MSub}$ and $\mathsf{Med}$, we considered keeping the endpoints and placing a pair of mutually accessible points immediately below each endpoint.
+Such a pair would allow Grzegorczyk's formula to fail.
+We suggested this idea to GPT-5.6 Sol, which worked out the doubled frames and the main arguments of the proof in about fifty minutes.
+We wrote the first report on the evening of September~13, 2026, revised it on September~27, and made a substantial revision on December~7.
+
+For implication, Hexuan Zhang first asked whether Medvedev's logic was unique among structurally complete intermediate logics with the disjunction property.
+He proposed several modifications of Medvedev frames and explored them with GPT-6.2 Astra for about five hours without finding a solution.
+That approach assumed closure under uniform substitution from the outset and thus excluded the solutions we construct here.
+Working independently with GPT-6.3 Astra, Jiaxi Feng obtained the nonuniqueness result for Friedman's four stated conditions on December~12, 2026.

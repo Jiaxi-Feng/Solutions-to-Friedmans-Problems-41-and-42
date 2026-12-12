@@ -1,0 +1,79 @@
+\begin{center}
+    \begin{tikzpicture}[scale=.85,transform shape,font=\small,
+        context edge/.style={-{Stealth[length=3pt]},semithick,draw=gray!65},
+        selected boundary/.style={draw=diagramblue,dashed,semithick,rounded corners=5pt}
+    ]
+        \begin{scope}
+            \draw[gray!45,rounded corners=5pt] (-3.2,-3.2) rectangle (3.35,3.95);
+            \draw[selected boundary] (-2.9,-.4) rectangle (3,3.45);
+            \node[cluster,minimum width=15mm,minimum height=7mm] (left-cluster) at (-1.2,1.15) {};
+            \node[point,label={[label distance=3mm]right:{$(0,1,{\color{orange!85!black}2})$}}] (left-root) at (0,0) {};
+            \node[point,label=right:{$(1,1,{\color{orange!85!black}2})$}] (left-middle) at (1.35,1.15) {};
+            \node[point,label=above:{$(1,2,{\color{orange!85!black}2})$}] (left-end-one) at (-1.2,2.6) {};
+            \node[point,label=above:{$(2,1,{\color{orange!85!black}2})$}] (left-end-two) at (1.35,2.6) {};
+            \node[point,label={[label distance=5mm]left:$k_1^0$}] (left-zero) at (-1.48,1.15) {};
+            \node[point,label={[label distance=5mm]right:$k_1^1$}] (left-one) at (-.92,1.15) {};
+            \draw[edge] (left-root) -- (left-middle);
+            \draw[edge] (left-root) -- (left-zero);
+            \draw[edge] (left-root) -- (left-one);
+            \draw[edge] (left-middle) -- (left-end-one);
+            \draw[edge] (left-middle) -- (left-end-two);
+            \draw[edge] (left-zero) -- (left-end-one);
+            \draw[edge] (left-one) -- (left-end-one);
+            \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]},semithick] (left-zero) -- (left-one);
+            \node[point,label=below:{$(0,0,0)$}] (left-global-root) at (0,-2.4) {};
+            \node[point,label=below left:{$(0,0,1)$}] (left-context-one) at (-1.2,-1.6) {};
+            \node[point,label=below right:{$(0,1,0)$}] (left-context-two) at (1.2,-1.6) {};
+            \node[point,label={[label distance=3mm]right:{$(0,1,1)$}}] (left-context-three) at (0,-.8) {};
+            \node[text=gray!65] (left-omitted) at (-2.25,-.8) {$\cdots$};
+            \node[text=gray!65] (right-omitted) at (2.25,-.8) {$\cdots$};
+            \draw[context edge] (left-global-root) -- (left-context-one);
+            \draw[context edge] (left-global-root) -- (left-context-two);
+            \draw[context edge] (left-context-one) -- (left-context-three);
+            \draw[context edge] (left-context-two) -- (left-context-three);
+            \draw[context edge] (left-context-three) -- (left-root);
+            \draw[context edge] (left-context-one) -- (left-omitted);
+            \draw[context edge] (left-context-two) -- (right-omitted);
+            \node at (0,-3.65) {$\D_3$};
+        \end{scope}
+        \draw[edge,orange!85!black] (3.55,1.7) -- (4.45,1.7);
+        \begin{scope}[xshift=8.7cm]
+            \draw[gray!45,rounded corners=5pt] (-4.05,-3.2) rectangle (4.05,3.95);
+            \draw[selected boundary] (-3.75,.35) -- (-2.55,-1.7) -- (-.75,-1.7) -- (-.75,-.5) -- (1.5,-.1) -- (1.5,1.35) -- (1.75,1.75) -- (1.75,3.6) -- (-3.75,3.6) -- cycle;
+            \node[cluster,minimum width=15mm,minimum height=7mm] (right-cluster-one) at (-2.4,.9) {};
+            \node[cluster,minimum width=15mm,minimum height=7mm] (right-cluster-two) at (2.4,.9) {};
+            \node[point,label=below:{$(0,0)$}] (right-global-root) at (0,-2.4) {};
+            \node[point,label=below left:{$(0,1)$}] (right-root) at (-1.2,-.9) {};
+            \node[point,label=below right:{$(1,0)$}] (right-other) at (1.2,-.9) {};
+            \node[point,label=right:{$(1,1)$}] (right-middle) at (0,.9) {};
+            \node[point,label=above:{$(1,2)$}] (right-end-one) at (-1.2,2.8) {};
+            \node[point,label=above:{$(2,1)$}] (right-end-two) at (1.2,2.8) {};
+            \node[point] (right-one-zero) at (-2.68,.9) {};
+            \node[point] (right-one-one) at (-2.12,.9) {};
+            \node[point] (right-two-zero) at (2.12,.9) {};
+            \node[point] (right-two-one) at (2.68,.9) {};
+            \node[align=center,font=\scriptsize] at (-3.05,1.5) {$K_1$\\$(0,2)$};
+            \node[anchor=east,inner sep=0pt] at (-2.9,.4) {$k_1^0$};
+            \node[anchor=west,inner sep=0pt] at (-1.7,.4) {$k_1^1$};
+            \node[text=diagramblue] at (-2.8,2.75) {$\C_{(0,1)}$};
+            \node[align=center,font=\scriptsize] at (3.05,1.5) {$K_2$\\$(2,0)$};
+            \draw[edge] (right-global-root) -- (right-root);
+            \draw[edge] (right-global-root) -- (right-other);
+            \draw[edge] (right-root) -- (right-middle);
+            \draw[edge] (right-root) -- (right-one-zero);
+            \draw[edge] (right-root) -- (right-one-one);
+            \draw[edge] (right-other) -- (right-middle);
+            \draw[edge] (right-other) -- (right-two-zero);
+            \draw[edge] (right-other) -- (right-two-one);
+            \draw[edge] (right-middle) -- (right-end-one);
+            \draw[edge] (right-middle) -- (right-end-two);
+            \draw[edge] (right-one-zero) -- (right-end-one);
+            \draw[edge] (right-one-one) -- (right-end-one);
+            \draw[edge] (right-two-zero) -- (right-end-two);
+            \draw[edge] (right-two-one) -- (right-end-two);
+            \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]},semithick] (right-one-zero) -- (right-one-one);
+            \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]},semithick] (right-two-zero) -- (right-two-one);
+            \node at (0,-3.65) {$\D_2$};
+        \end{scope}
+    \end{tikzpicture}
+\end{center}

@@ -1,0 +1,137 @@
+% !TeX root = ../main.tex
+We now seek a solution $v$ with $S_v=\Prop$.
+To specify $J_v$ we shall choose a class of models and declare an implication true if it holds throughout each model.
+We need to show that this choice gives exactly the implications required by the substitution condition.
+
+\subsection{A Criterion for Solutions}\label{sec:criterion}
+
+Fix a nonempty class $\mathcal K$ of models for $\Lang$.
+Let $L$ consist of the formulas true at every point of every model in $\mathcal K$.
+Define the \textit{candidate assignment} $v_L$ by giving every letter value $1$ and letting
+\begin{equation}\label{eq:v}
+    v_L(\varphi\to\psi)=1\iff(\varphi\to\psi)\in L.
+\end{equation}
+Since $L$ is given, this fixes $J_{v_L}$ independently of $v_L$.
+The truth tables determine the remaining values.
+Reflexivity implies $v_L(\Box\varphi)=1$ iff $\varphi\in L$.\footnote{For the corresponding modal assignments see \textcite[Definition~4.6.4]{BaconFine2024}.}
+
+What would it mean for \eqref{eq:v} to give the right answer?
+If a point satisfies $\varphi$ and falsifies $\psi$, a substitution must give these same two values under $v_L$, and conversely.
+The two tests must in fact agree for any finite list of formulas.
+
+\begin{theorem}[Finite sets of formulas]\label{thm:patterns}
+    The assignment $v_L$ is a solution iff for every finite $\Gamma\subseteq\Lang$ and $X\subseteq\Gamma$ the following are equivalent.
+    \begin{enumerate}
+        \item
+        Some point $x$ of a model $(\F,V)\in\mathcal K$ satisfies exactly the members of $X$ among the formulas in $\Gamma$.
+        \item
+        Some substitution $\sigma$ satisfies $\{\varphi\in\Gamma\mid v_L(\sigma\varphi)=1\}=X$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    Let $\alpha:=\bigwedge X$ and $\beta:=\bigvee(\Gamma\setminus X)$, with the empty conjunction equal to $\top$ and the empty disjunction equal to $\bot$.
+    Condition (1) holds iff $(\alpha\to\beta)\notin L$.
+    Indeed, a point satisfying $\alpha$ and falsifying $\beta$ witnesses failure there by reflexivity, and any failure supplies such a successor.
+    If $v_L$ is a solution, \eqref{eq:v} and Definition~\ref{def:solution} give
+    \begin{align*}
+        (\alpha\to\beta)\notin L
+        &\iff \exists\sigma\,\bigl(v_L(\sigma\alpha)=1\wedge v_L(\sigma\beta)=0\bigr)\\
+        &\iff \exists\sigma\,\bigl(\{\varphi\in\Gamma\mid v_L(\sigma\varphi)=1\}=X\bigr).
+    \end{align*}
+
+    Conversely, apply the equivalence to $\Gamma=\{\varphi,\psi\}$ and $X=\{\varphi\}$ when $\varphi\ne\psi$.
+    It says that $(\varphi\to\psi)\notin L$ iff some $\sigma$ gives $\sigma\varphi$ value $1$ and $\sigma\psi$ value $0$.
+    By \eqref{eq:v}, this is precisely the substitution condition.
+    For $\varphi=\psi$ both tests give value $1$.
+\end{proof}
+
+\subsection{Combining Countermodels}\label{sec:pasting}
+
+We first prove (2)$\Rightarrow$(1) of Theorem~\ref{thm:patterns}.
+Given $\sigma$ and $\Gamma$, we want one point that gives each $\sigma\varphi$, $\varphi\in\Gamma$, its value under $v_L$.
+To make several implications false at a single root, we place a countermodel to each among its successors \cite[Proposition~4.6.14]{BaconFine2024}.
+
+\begin{lemma}\label{lem:sound}
+    Suppose $\mathcal K$ satisfies the following two conditions.
+    \begin{enumerate}
+        \item
+        If $(\F,V)\in\mathcal K$, then $(\F,V^\sigma)\in\mathcal K$ for every substitution $\sigma$.
+        \item
+        For each finite list of models in $\mathcal K$, including the empty list, there is a model in $\mathcal K$ with a root $o$ at which every letter is true.
+        Each listed model occurs in it as a generated submodel, up to isomorphism.
+    \end{enumerate}
+    Then for every finite $\Gamma$ there is such a root $o$ with
+    $$\F,V,o\models\varphi\iff v_L(\varphi)=1\qquad(\varphi\in\Gamma).$$
+    Consequently, $\varphi\in L$ implies $v_L(\varphi)=1$, and (2) implies (1) in Theorem~\ref{thm:patterns}.
+\end{lemma}
+
+\begin{proof}
+    For each distinct subformula $\alpha\to\beta$ of a member of $\Gamma$ with $(\alpha\to\beta)\notin L$, choose a model containing a point satisfying $\alpha$ and falsifying $\beta$.
+    Apply the second hypothesis to these models.
+    Each chosen point still satisfies $\alpha$ and falsifies $\beta$ in its copy by Lemma~\ref{lem:validity}(1).
+    The root $o$ accesses all these points.
+    Thus, every implication considered is false at $o$, while every implication in $L$ is true there.
+    By \eqref{eq:v} and the choice of $o$, all implications and letters occurring in $\Gamma$ have the required values.
+    The pointwise clauses give the assertion by induction.
+
+    Taking $\Gamma=\{\varphi\}$ proves the first consequence.
+    For the second, apply the assertion to $\{\sigma\varphi\mid\varphi\in\Gamma\}$ and use Lemma~\ref{lem:validity}(2) with the first hypothesis.
+\end{proof}
+
+\subsection{From a Point to a Substitution}\label{sec:reduction}
+
+For the other direction we can first restrict a model to the subframe generated by the point in question.
+By Lemma~\ref{lem:validity}(1) the point is now a root with the same theory.
+We call the resulting model, or an isomorphic copy of it, the \textit{target}.
+Our task is to replace each letter $p$ by a formula describing its truth set in the target.
+
+Every substitution we use must work in all models of $\mathcal K$.
+We call a model $(\F',V')$ in this class a \textit{source} and seek a bounded morphism from its frame to the target frame.
+By Lemma~\ref{lem:transfer}, if $\sigma p$ describes the inverse image of $V(p)$ for every letter $p$, then $\sigma\varphi$ describes the inverse image of $\sem{\varphi}^{\F,V}$ for every $\varphi$.
+To determine $v_L(\sigma\varphi)$ for an implication $\varphi$, we must also know when $\sigma\varphi$ is true throughout every source.
+If an implication fails anywhere in the target, at least one source must contain a point witnessing that failure.
+An onto map from one source suffices.
+
+\begin{theorem}[Representation at a root]\label{thm:representation}
+    Suppose the hypotheses of Lemma~\ref{lem:sound} hold.
+    For each point of each model in $\mathcal K$, let $(\F,V)$ be an isomorphic copy of the submodel it generates, and let $r$ correspond to the chosen point.
+    Suppose that for each such target and root there are formulas $\theta_U$ for $U\in\{V(p)\mid p\in\Prop\}$ with the following properties.
+    \begin{enumerate}
+        \item
+        For each source $(\F',V')\in\mathcal K$ there is a bounded morphism $h:W'\to W$ such that $\sem{\theta_U}^{\F',V'}=h^{-1}(U)$ for every such $U$.
+        For at least one source $h$ is onto.
+        \item
+        For each such $U$, $v_L(\theta_U)=1$ iff $r\in U$.
+    \end{enumerate}
+    Then $\sigma p:=\theta_{V(p)}$ satisfies
+    $$v_L(\sigma\varphi)=1\iff\F,V,r\models\varphi\qquad(\varphi\in\Lang).$$
+    In particular, $v_L$ is a solution.
+\end{theorem}
+
+\begin{proof}
+    By Lemma~\ref{lem:transfer}, truth of $\varphi$ throughout the target implies $\sigma\varphi\in L$.
+    Conversely, any point of failure in the target has a preimage in the source for which $h$ is onto.
+    The same lemma makes $\sigma\varphi$ false at that preimage.
+    Hence, $\sigma\varphi\in L$ iff $\sem{\varphi}^{\F,V}=W$.
+
+    Now use induction on $\varphi$.
+    Condition (2) gives the case of a letter.
+    For an implication,
+    \begin{align*}
+        v_L(\sigma(\alpha\to\beta))=1
+        &\iff\sigma(\alpha\to\beta)\in L &&\text{by \eqref{eq:v}}\\
+        &\iff\sem{\alpha\to\beta}^{\F,V}=W\\
+        &\iff\F,V,r\models\alpha\to\beta.
+    \end{align*}
+    The last equivalence holds because $r$ is a root and truth of an implication is persistent.
+    The pointwise cases complete the induction.
+    Thus, (1) implies (2) in Theorem~\ref{thm:patterns}.
+    Lemma~\ref{lem:sound} gives the reverse implication.
+\end{proof}
+
+The formulas $\theta_U$ are fixed before we choose the source.
+The map $h$ may depend on the source and its valuation.
+We shall use the same order of proof in the two languages.
+We first combine models as in Lemma~\ref{lem:sound}.
+We then describe the image $h(w)$ of each point, use this description to find the formulas $\theta_U$, and determine their values under $v_L$.

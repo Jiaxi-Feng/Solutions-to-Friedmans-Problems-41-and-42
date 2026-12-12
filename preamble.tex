@@ -1,0 +1,67 @@
+\usepackage[T1]{fontenc}
+\usepackage{bbm}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage{anyfontsize}
+\usepackage{microtype}
+\usepackage[margin=28mm,top=25mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage[indent=0pt,skip=0.3\baselineskip plus 1pt minus 1pt]{parskip}
+\setlength{\emergencystretch}{2em}
+
+\usepackage{booktabs}
+\usepackage{enumitem}
+\setlist[enumerate]{label=(\arabic*),leftmargin=1.9em,itemsep=2pt,topsep=3pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\definecolor{diagramblue}{rgb}{0.14,0.34,0.54}
+\tikzset{
+    edge/.style={-{Stealth[length=3pt]},semithick},
+    point/.style={circle,fill=black,inner sep=1.65pt},
+    cluster/.style={draw=diagramblue,fill=diagramblue!7,ellipse,minimum height=7mm,minimum width=15mm},
+    highlight/.style={draw=diagramblue,very thick},
+    every picture/.style={font=\small}
+}
+
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{references.bib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={\mytitle}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\F}{\mathfrak{F}}
+\newcommand{\M}{\mathfrak{M}}
+\newcommand{\C}{\mathfrak{C}}
+\newcommand{\D}{\mathfrak{D}}
+
+\newcommand{\Dou}{\mathsf{Dou}}
+\newcommand{\Mdv}{\mathsf{Mdv}}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\sem}[1]{\llbracket #1 \rrbracket}
+\newcommand{\Lang}{\mathcal{L}}
+\newcommand{\Prop}{\mathrm{Prop}}
+\newcommand{\2}{\mathbbm{2}}
+
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Val}{\mathsf{Val}}
+\newcommand{\JJ}{\mathcal{J}}
+\newcommand{\Idl}{\mathcal{I}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\mytitle}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}

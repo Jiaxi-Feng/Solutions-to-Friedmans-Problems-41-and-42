@@ -1,0 +1,26 @@
+% !TeX root = ../main.tex
+\begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+        \draw[diagramblue,fill=diagramblue!5,dashed,rounded corners=4pt]
+            (-2.7,-.35) rectangle (1.15,.62);
+        \draw[diagramblue,fill=diagramblue!5,dashed,rounded corners=4pt]
+            (-2.1,1.26) rectangle (1.15,2.23);
+        \node[diagramblue,left] at (-2.73,.13) {$D'$};
+        \node[diagramblue,left] at (-2.13,1.76) {$L$};
+        \node[point,label=below:$u$] (u) at (-2.25,.26) {};
+        \node[point,label=below:$v$] (v) at (-.75,.26) {};
+        \node[point,label=below:$w$] (w) at (.75,.26) {};
+        \node[point,label=below:$z$] (z) at (2.25,.26) {};
+        \node[point,label=above:$a$] (a) at (-1.5,1.62) {};
+        \node[point,label=above:$b$] (b) at (.75,1.62) {};
+        \node[point,label=above:$c$] (c) at (2.25,1.62) {};
+        \draw[edge] (u) -- (a);
+        \draw[edge] (v) -- (a);
+        \draw[edge] (w) -- (b);
+        \draw[edge] (z) -- (c);
+        \node at (3.05,.95) {$\kappa$};
+        \draw[edge] (2.8,.4) -- (2.8,1.5);
+        \node at (2.8,1.84) {$E$};
+        \node at (2.8,.04) {$E'$};
+    \end{tikzpicture}
+\end{center}

@@ -1,0 +1,86 @@
+\begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+        \begin{scope}
+            \node at (0,-.65) {The frame $(W,R)$};
+
+            \node[point,label=below:$a$] (a) at (0,0) {};
+            \node[point,label=below:$b$] (b) at (-1.05,1.3) {};
+            \node[point,label=below:$c$] (c) at (-.25,1.3) {};
+            \node[point,label=below:$d$] (d) at (1.05,1.3) {};
+            \node[point,label={[fill=white,inner sep=1pt]above:$e$}] (e) at (0,2.6) {};
+
+            \draw[edge] (a) -- (b);
+            \draw[edge] (a) -- (c);
+            \draw[edge] (a) -- (d);
+            \draw[edge] (b) -- (e);
+            \draw[edge] (c) -- (e);
+            \draw[edge] (d) -- (e);
+            \draw[edge] (b) to[bend left=22] (c);
+            \draw[edge] (c) to[bend left=22] (b);
+        \end{scope}
+
+        \begin{scope}[xshift=4.5cm]
+            \path[
+                draw=diagramblue,
+                fill=diagramblue!7,
+                rounded corners=5pt,
+                thick
+            ]
+                (-1.42,.85) --
+                (.05,.85) --
+                (.40,3.20) --
+                (-.25,3.30) --
+                (-1.42,1.6) -- cycle;
+
+            \path[
+                draw=orange!85!black,
+                fill=orange!7,
+                fill opacity=.5,
+                rounded corners=5pt,
+                thick,
+                dashed
+            ]
+                (.65,.85) --
+                (1.42,.85) --
+                (1.42,1.65) --
+                (.26,3.30) --
+                (-.45,3.18) -- cycle;
+
+            \node[point,label=below:$a$] (a) at (0,0) {};
+            \node[point,label=below:$b$] (b) at (-1.05,1.3) {};
+            \node[point,label=below:$c$] (c) at (-.25,1.3) {};
+            \node[point,label=below:$d$] (d) at (1.05,1.3) {};
+            \node[point,label={[fill=white,inner sep=1pt]above:$e$}] (e) at (0,2.6) {};
+
+            \draw[edge,gray!55] (a) -- (b);
+            \draw[edge,gray!55] (a) -- (c);
+            \draw[edge,gray!55] (a) -- (d);
+            \draw[edge,diagramblue] (b) -- (e);
+            \draw[edge,diagramblue] (c) -- (e);
+            \draw[edge,orange!85!black] (d) -- (e);
+            \draw[edge,diagramblue] (b) to[bend left=22] (c);
+            \draw[edge,diagramblue] (c) to[bend left=22] (b);
+
+            \node at (0,-.65)
+                {Domains {\color{diagramblue}$R(b)=R(c)$} and {\color{orange!85!black}$R(d)$}};
+        \end{scope}
+
+        \begin{scope}[xshift=9cm]
+            \node at (0,-.65) {Clusters ordered by $\preceq$};
+
+            \node[draw,rounded corners,inner sep=4pt]
+                (ca) at (0,0) {$\{a\}$};
+            \node[cluster,inner sep=4pt]
+                (cbc) at (-.85,1.3) {$\{b,c\}$};
+            \node[draw,rounded corners,inner sep=4pt]
+                (cd) at (.85,1.3) {$\{d\}$};
+            \node[draw,rounded corners,inner sep=4pt]
+                (ce) at (0,2.6) {$\{e\}$};
+
+            \draw[edge] (ca) -- (cbc);
+            \draw[edge] (ca) -- (cd);
+            \draw[edge] (cbc) -- (ce);
+            \draw[edge] (cd) -- (ce);
+        \end{scope}
+    \end{tikzpicture}
+\end{center}

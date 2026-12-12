@@ -1,0 +1,237 @@
+% !TeX root = ../main.tex
+By Theorem~\ref{thm:classification}, to prove Theorem~\ref{thm:main}(2) it suffices to find one solution in $\Lang_0$ under which every letter is true.
+In such a solution $p$ is true and $\Box p$ is false.
+No point of a model with a persistent valuation can have these two values.
+
+We shall allow a letter to be true at one root and false at another.
+The difficulty is to describe its truth set by a formula without Boolean negation.
+Theorem~\ref{thm:representation} allows us to restrict the truth sets of letters, provided the resulting class of models is closed under substitution and satisfies the second hypothesis of Lemma~\ref{lem:sound}.
+
+\subsection{The Frames}\label{sec:frames}
+
+In $\M_E$ a point is a nonempty set of vertices, and going to a successor amounts to taking a nonempty subset.
+We keep this order and allow the sets to contain further elements.
+An element added above two vertices will permit us to distinguish two points that access the same endpoints.
+
+In a partially ordered set $K$, a \textit{downset} is a set $X\subseteq K$ such that $v\in X$ and $u\le v$ imply $u\in X$.
+Let $\Idl(K)$ be the set of downsets of $K$ and let $\Idl^+(K):=\Idl(K)\setminus\{\varnothing\}$.
+We call $\dn v:=\{u\in K\mid u\le v\}$ the \textit{principal downset} of $v$.
+
+When we later choose a preimage of a successor, we shall have to replace a set $J$ by a smaller downset $L$ while keeping one specified vertex.
+We therefore include all such choices at the stage at which we use $J$.
+
+\begin{definition}[The partially ordered set $K$]\label{def:posets}
+    Start with a finite nonempty antichain $K_0=E$.
+    Its elements are called \textit{vertices}.
+    Fix $m\ge0$.
+    For $i=1,\ldots,m$ construct $K_i$ from $K_{i-1}$ as follows.
+    \begin{enumerate}
+        \item
+        Choose a vertex $a_i\in E$, the \textit{anchor} of stage $i$.
+        Choose a family $\JJ_i\subseteq\Idl(K_{i-1})$ with $a_i\in J$ and $|J\cap E|\ge2$ for each $J\in\JJ_i$.
+        For each $J\in\JJ_i$ require that
+        $$L\in\Idl(K_{i-1}),\quad a_i\in L\subseteq J,\quad |L\cap E|\ge2\ \Longrightarrow\ L\in\JJ_i.$$
+        \item
+        Adjoin a new element $d_{i,J}$ for each $J\in\JJ_i$.
+        Keep the old order and put no new element below an old one.
+        For each new element define
+        \begin{equation}\label{eq:down}
+            \dn d_{i,J}:=J\cup\{d_{i,L}\mid L\in\JJ_i,\ L\subseteq J\}.
+        \end{equation}
+    \end{enumerate}
+    Let $K:=K_m$.
+\end{definition}
+
+The order within a stage is inclusion of the indexing sets.
+Since each $J$ is a downset and $L\subseteq J$ implies $\dn d_{i,L}\subseteq\dn d_{i,J}$, the order is transitive.
+Antisymmetry follows from antisymmetry of inclusion and the fact that no new element lies below an old one.
+Every nonempty downset contains a vertex.
+
+Each nonempty downset will determine one point.
+The principal downset of each new element will determine a second point as well.
+
+\begin{definition}[The frame $\F_K$]\label{def:frame}
+    The frame $\F_K=(W_K,R_K)$ has the following points and \textit{supports}.
+    \begin{itemize}
+        \item
+        For each $X\in\Idl^+(K)$ there is an \textit{ordinary point} $o_X$ with $\supp(o_X)=X$.
+        \item
+        For each $d=d_{i,J}\in K\setminus E$ there is a \textit{marked point} $s_d$, also denoted by $s_{i,J}$, with $\supp(s_d)=\dn d$.
+    \end{itemize}
+    For $x,y\in W_K$, define
+    $$xR_Ky\iff\supp(y)\subseteq\supp(x).$$
+\end{definition}
+
+The frame $\F_K$ is reflexive and transitive.
+Its roots are the points with support $K$, and its endpoints are the points $e_a:=o_{\{a\}}$ with $a\in E$.
+For $X=\supp(x)$ we have
+$$xR_Ko_Y\iff Y\subseteq X,\qquad xR_Ks_d\iff d\in X.$$
+The second equivalence holds because $X$ is a downset.
+
+The following example shows how one extra element of $K$ produces two roots of $\F_K$.
+
+\begin{example}\label{ex:five}
+    Let $E=\{a,b\}$, $a_1=a$, and $\JJ_1=\{E\}$.
+    For $d:=d_{1,E}$ we have $K=E\cup\{d\}=\dn d$.
+    The four nonempty downsets give five points, since $K$ is the support of both $r:=o_K$ and $s:=s_d$.
+    Let $u:=o_E$.
+    In this and the following diagrams we omit reflexive arrows and arrows implied by transitivity.
+    An oval encloses two mutually accessible points.
+
+    \input{pictures/supports.tex}
+\end{example}
+
+\subsection{Admissible Valuations}\label{sec:admissible}
+
+At an ordinary point we require truth of a letter to pass to every successor.
+At a marked point we weaken this requirement.
+In Example~\ref{ex:five} we want $p$ to be true at $s$ and false at $r$, but we still want some accessible endpoint to satisfy $p$.
+The anchor specifies which endpoint.
+
+\begin{definition}[Admissibility]\label{def:admissible}
+    A set $U\subseteq W_K$ is \textit{admissible} if it satisfies the following conditions.
+    \begin{enumerate}[label=(\alph*)]
+        \item
+        If $o_X\in U$, then $R_K(o_X)\subseteq U$.
+        \item
+        If $s_{i,J}\in U$, then $e_{a_i}\in U$ and $s_{i,L}\in U$ for every $L\in\JJ_i$ with $L\subseteq J$.
+    \end{enumerate}
+    A valuation $V$ is \textit{admissible} if $V(p)$ is admissible for every $p\in\Prop$.
+\end{definition}
+
+We check the new condition on the five points of Example~\ref{ex:five}.
+
+\begin{example}\label{ex:truth-sets}
+    In Example~\ref{ex:five} let $V(p):=\{s,e_a\}$ and make all other letters false.
+    This is admissible because the anchor is $a$.
+    The orange circles indicate the three truth sets.
+
+    \input{pictures/truth-sets.tex}
+
+    The point $e_b$ is the only point with no successor satisfying $p$.
+    The point $e_a$ is the only point all of whose successors satisfy $p$.
+    In particular, $s\models p$ and $s\not\models\Box p$.
+\end{example}
+
+Let $\mathcal K$ now consist of the models $(\F_K,V)$ with $K$ as in Definition~\ref{def:posets} and $V$ admissible.
+The construction of $K$, including its stages and anchors, is understood as part of the data.
+Let $\Val$ be the set of $\Lang_0$-formulas true throughout every model in $\mathcal K$.
+We first check that substituting a formula for a letter preserves admissibility.
+The same argument shows how to test $N\varphi$ using endpoints alone.
+
+\begin{lemma}\label{lem:truth}
+    Let $(\F_K,V)\in\mathcal K$ and let $x\in W_K$.
+    \begin{enumerate}
+        \item
+        The truth set of each formula is admissible.
+        In particular, $\Val$ is closed under substitution.
+        \item
+        $x\models N\varphi$ iff $e_a\not\models\varphi$ for every $a\in\supp(x)\cap E$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    \begin{enumerate}
+        \item
+        The empty set is admissible, and unions and intersections of admissible sets are admissible.
+        By transitivity the truth set of any implication is persistent, hence admissible.
+        Induction on formulas proves the first assertion.
+        For any substitution $\sigma$, the valuation $V^\sigma(p):=\sem{\sigma p}^{\F_K,V}$ is therefore admissible.
+        By Lemma~\ref{lem:validity}(2), $\sem{\varphi}^{\F_K,V^\sigma}=\sem{\sigma\varphi}^{\F_K,V}$.
+        Thus, $\varphi\in\Val$ implies $\sigma\varphi\in\Val$.
+        \item
+        If $y\models\varphi$, then some endpoint in $R_K(y)$ satisfies $\varphi$ by (1) and Definition~\ref{def:admissible}.
+        Since $R_K(y)\subseteq R_K(x)$ whenever $xR_Ky$,
+        \begin{align*}
+            x\not\models N\varphi
+            &\iff \exists y\in R_K(x)\,(y\models\varphi)\\
+            &\iff \exists a\in\supp(x)\cap E\,(e_a\models\varphi).\qedhere
+        \end{align*}
+    \end{enumerate}
+\end{proof}
+
+We shall use two operations on the underlying partially ordered sets.
+One restricts a model to the successors of a point.
+The other lets us put finitely many models into a single frame.
+
+\begin{lemma}\label{lem:components}
+    Let $K$ be as in Definition~\ref{def:posets}.
+    \begin{enumerate}
+        \item
+        If $X\in\Idl^+(K)$, then $X$ is a partially ordered set of the form in Definition~\ref{def:posets}.
+        The frame $\F_X$ is the subframe of $\F_K$ generated by $o_X$.
+        Restricting a model to $\F_X$ preserves truth at every point of $\F_X$.
+        \item
+        If $P_1,\ldots,P_k$ are partially ordered sets of this form and $k\ge1$, so is their disjoint union.
+        Each component is a downset of the union.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    \begin{enumerate}
+        \item
+        Start with $E\cap X$ and keep at stage $i$ precisely those $J$ for which $d_{i,J}\in X$.
+        By \eqref{eq:down}, $J\subseteq X\cap K_{i-1}$ for each such $J$, and all required restrictions remain.
+        A downset of $X\cap K_{i-1}$ is a downset of $K_{i-1}$.
+        Thus, omitting empty stages and renumbering the rest gives $X$.
+        In particular, the domain of $\F_X$ is $\{y\in W_K\mid\supp(y)\subseteq X\}=R_K(o_X)$.
+        At each such point all successors remain, so admissibility is preserved and truth is unchanged by Lemma~\ref{lem:validity}(1).
+        \item
+        Take the disjoint union of the vertex sets and carry out the stages of each component in turn.
+        Every $J$ used in a component is still a downset, and any $L\subseteq J$ lies in the same component.
+        Hence, \eqref{eq:down} leaves the components pairwise incomparable.
+        \qedhere
+    \end{enumerate}
+\end{proof}
+
+To see the role of the smaller indexing sets in Definition~\ref{def:posets}, add just one stage to Example~\ref{ex:five}.
+
+\begin{example}\label{ex:stages}
+    Choose $a_2=a$ and $\JJ_2=\{E,K\}$.
+    Let $f:=d_{2,E}$, $g:=d_{2,K}$, and $P:=K\cup\{f,g\}$.
+    Then $\dn f=E\cup\{f\}$ and $\dn g=P$.
+    We use primes for the points of $\F_P$ to distinguish them from those of $\F_K$.
+
+    \input{pictures/two-stages.tex}
+
+    The orange circles show the points satisfying $q$.
+    If $s'_g$ satisfies $q$, then so do $s'_f$ and $e'_a$ by Definition~\ref{def:admissible}(b).
+    These are the only other points required to satisfy $q$.
+    In particular, $s'_d$ may falsify $q$ even though $d\le g$, since $d$ was added at a different stage.
+\end{example}
+
+\subsection{Prescribing the Letters at a Root}\label{sec:agreement}
+
+Let $v_{\Val}$ be the assignment of \eqref{eq:v} for $L=\Val$.
+We need a model with a root at which every letter is true and in which the given models occur as generated submodels.
+By admissibility, each letter true at a marked root must also be true at its anchor endpoint.
+We add a new anchor so that none of those successors belongs to the given models.
+
+\begin{lemma}\label{lem:agreement}
+    The class of admissible models satisfies the hypotheses of Lemma~\ref{lem:sound}.
+\end{lemma}
+
+\begin{proof}
+    Lemma~\ref{lem:truth}(1) gives the first hypothesis.
+    For the second, let $(\F_{P_j},V_j)$, $1\le j\le k$, be the given models.
+    By Lemma~\ref{lem:components}, we may form the disjoint union of the $P_j$ and a new isolated vertex $a$.
+    If $k=0$, add one more isolated vertex.
+    Denote this union by $D$.
+    Add one final stage $b$ with anchor $a$ and with
+    $$\JJ_b:=\{J\in\Idl(D)\mid a\in J\text{ and }J\text{ contains at least two vertices}\}.$$
+    Let $K$ be the resulting partially ordered set.
+    Since $D\in\JJ_b$, \eqref{eq:down} gives $\dn d_{b,D}=K$.
+    Hence, $x:=s_{b,D}$ is a root of $\F_K$.
+
+    Let $U:=\{e_a\}\cup\{s_{b,J}\mid J\in\JJ_b\}$.
+    Identifying each $\F_{P_j}$ with its copy in $\F_K$, define
+    $$V(p):=U\cup\bigcup_{j=1}^k V_j(p)\qquad(p\in\Prop).$$
+    The set $U$ is admissible by Definition~\ref{def:admissible}.
+    Each $V_j(p)$ is admissible in $\F_K$ since its component contains all successors of its points.
+    Thus, $V$ is admissible.
+    Since the components are pairwise disjoint and each is disjoint from $U$, the restriction of $V$ to each component is $V_j$.
+    Finally, $x\in U\subseteq V(p)$ for every $p$.
+\end{proof}
+
+By Lemma~\ref{lem:sound}, any finite list of values under $v_{\Val}$ can now be realized at a single root.
+We next start with a root and seek a substitution that reproduces its values under $v_{\Val}$.

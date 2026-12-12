@@ -1,0 +1,17 @@
+\begin{center}
+    \begin{tikzpicture}[x=1cm,y=.85cm,every node/.style={align=center}]
+        \node (s) at (-3.5,0) {$(0,0,1)$};
+        \node (s2) at (-5.2,2.15) {$k_2^0$};
+        \node (s3) at (-1.8,2.15) {$(1,2,1)$};
+        \draw[edge] (s) -- (s2);
+        \draw[edge] (s) -- (s3);
+        \node (t) at (2.2,0) {$(0,1)$};
+        \node (t2) at (.65,2.15) {$k_1^0$};
+        \node (t3) at (3.75,2.15) {$(1,1)$};
+        \draw[edge] (t) -- (t2);
+        \draw[edge] (t) -- (t3);
+        \draw[edge,highlight] (s.east) -- node[above] {$h$} (t.west);
+        \node at (-3.5,-.65) {$\D_3$};
+        \node at (2.2,-.65) {$\C_{(0,1)}$};
+    \end{tikzpicture}
+\end{center}

@@ -1,0 +1,199 @@
+% !TeX root = ../main.tex
+Let $v$ be a solution.
+If we change the value of a letter and keep all implications fixed, we obtain an assignment.
+A substitution that witnessed the failure of an implication may no longer do so.
+Why should the new assignment still be a solution?
+
+\begin{theorem}[Fixing the implications]\label{thm:classification}
+    Let $v$ be a solution in $\Lang$, and let $S\subseteq\Prop$.
+    Consider solutions $u$ in $\Lang$ with $J_u=J_v$ and $S_u=S$.
+    \begin{enumerate}
+        \item
+        In $\Lang_1$, such a solution exists for every $S$.
+        \item
+        In $\Lang_0$, such a solution exists iff $S$ and $S_v$ are both empty or both nonempty.
+    \end{enumerate}
+    In either language there is at most one such solution.
+\end{theorem}
+
+We first explain the exception in $\Lang_0$.
+We then show how to replace a substitution that ceases to witness the failure of an implication by one that still does.
+
+\subsection{When No Letter Is True}\label{sec:empty}
+
+A true implication stays true under every substitution.
+In $\Lang_0$ the only other formulas whose values we must specify before applying the truth tables are the letters.
+
+\begin{lemma}\label{lem:empty}
+    For a solution $v$ in $\Lang_0$ and any letter $p$,
+    $$S_v=\varnothing\iff T_v\text{ is closed under substitution}\iff(p\to\Box p)\in J_v.$$
+\end{lemma}
+
+\begin{proof}
+    Suppose $S_v=\varnothing$.
+    We show by induction on $\varphi$ that $v(\varphi)=1$ implies $v(\sigma\varphi)=1$ for every $\sigma$.
+    The assertion is vacuous for letters and $\bot$.
+    It passes through $\wedge$ and $\vee$ by their truth tables and holds for implications by Lemma~\ref{lem:stable}(1).
+
+    If $T_v$ is closed under substitution, then $v(\sigma p)=1$ implies $v(\delta\sigma p)=1$ for every $\delta$.
+    Hence, $v(\sigma p)=1$ implies $v(\Box\sigma p)=1$, so $(p\to\Box p)\in J_v$.
+
+    Finally, if $q\in S_v$, the substitution $p\mapsto q$ gives $v(q)=1$ and $v(\Box q)=0$ by Lemma~\ref{lem:stable}(2).
+    Thus, $(p\to\Box p)\notin J_v$.
+\end{proof}
+
+In particular, a solution containing a letter omits $p\to(\top\to p)$, a theorem of $\IPC$.
+The existence of such a solution would contradict the observation following the four conditions in \textcite[p.~118]{Friedman1975}.\footnote{On the relation between closure under substitution and the inclusion of $\IPC$, see \textcite[Lemma~1]{Prucnal1979} and \textcite{Jerabek2018}.}
+
+\subsection{Changing the Values of Letters}\label{sec:changing}
+
+Suppose we wish to make $p$ true under an assignment that makes $q$ true.
+Replacing $p$ by $q$ would do this, but we might need $q$ itself for a different purpose.
+Let $x$ be a new letter and use $x\vee q$.
+This formula is true, and we can recover the value of $p$ under every substitution by sending $x$ to $p$ and $q$ to $\bot$.
+
+For a false value we need a formula that is false now and can be made true later.
+The formula $\Box r$ has just this property.
+The next lemma uses these two choices for all letters at once.
+
+\begin{lemma}\label{lem:change}
+    Let $v$ be a solution and let $a,b$ be assignments in the same language with $J_a=J_b=J_v$.
+    In $\Lang_0$ suppose also that $S_b\ne\varnothing$.
+    There is a substitution $\tau$ such that
+    $$b(\tau\varphi)=a(\varphi)\qquad(\varphi\in\Lang).$$
+\end{lemma}
+
+\begin{proof}
+    Choose distinct letters $q,r$, with $q\in S_b$ in $\Lang_0$.
+    Since $\Prop$ is countably infinite, choose distinct letters $x_p$ indexed by $p\in\Prop$, all different from $q,r$.
+    Let $d:=q$ in $\Lang_0$ and $d:=\neg\Box r$ in $\Lang_1$.
+    Since $\Box r$ is an implication, $b(\Box r)=v(\Box r)=0$ by Lemma~\ref{lem:stable}(2).
+    Thus, $b(d)=1$ in either language.
+    Define
+    $$\tau p:=\begin{cases}
+        x_p\vee d & \text{if }a(p)=1,\\
+        x_p\wedge\Box r & \text{if }a(p)=0.
+    \end{cases}$$
+    Then $b(\tau p)=a(p)$ for every $p$.
+
+    To see why $\tau$ preserves the values of implications, choose a substitution $\delta$ with
+    $$\delta x_p=p,\qquad\delta q=\bot,\qquad\delta r=\top.$$
+    Since $\Box\top\equiv_v\top$, we have $\delta d\equiv_v\bot$ and $\delta\Box r\equiv_v\top$.
+    Hence, $\delta\tau p\equiv_v p$ for every $p$.
+    By Lemma~\ref{lem:congruence}, $\delta\tau\varphi\equiv_v\varphi$ for every $\varphi$.
+
+    Let $A$ be an implication.
+    Applying Lemma~\ref{lem:stable}(1) twice to the solution $v$, we obtain
+    $$v(A)\le v(\tau A)\le v(\delta\tau A)=v(A).$$
+    Both $A$ and $\tau A$ are implications.
+    Since $J_a=J_b=J_v$, we have $b(\tau A)=v(\tau A)=v(A)=a(A)$.
+    Induction using the remaining truth tables completes the proof.
+\end{proof}
+
+The assignments $a$ and $b$ in Lemma~\ref{lem:change} need not yet be known to satisfy the substitution condition.
+This allows us to use the lemma in both directions while relying throughout on a single known solution.
+
+\begin{proof}[Proof of Theorem~\ref{thm:classification}]
+    There is exactly one assignment $u$ with $S_u=S$ and $J_u=J_v$.
+    In $\Lang_0$, Lemma~\ref{lem:empty} rules out the case in which just one of $S$ and $S_v$ is empty.
+    If both are empty, $u=v$.
+
+    In every remaining case Lemma~\ref{lem:change} gives substitutions $\tau,\rho$ such that for every $\alpha$,
+    $$u(\tau\alpha)=v(\alpha),\qquad v(\rho\alpha)=u(\alpha).$$
+    If a substitution $\sigma$ makes $\varphi$ true and $\psi$ false under $v$, then $\tau\sigma$ does so under $u$.
+    Conversely, a witness under $u$ gives one under $v$ by composition with $\rho$.
+    Consequently,
+    \begin{align*}
+        u(\varphi\to\psi)=0
+        &\iff v(\varphi\to\psi)=0\\
+        &\iff\exists\sigma\,\bigl(v(\sigma\varphi)=1\wedge v(\sigma\psi)=0\bigr)\\
+        &\iff\exists\sigma\,\bigl(u(\sigma\varphi)=1\wedge u(\sigma\psi)=0\bigr).
+    \end{align*}
+    Thus, $u$ is a solution.
+\end{proof}
+
+The change of letter values can be reversed without any choice of a new set of implications.
+
+\begin{corollary}\label{cor:letters-fixed}
+    In $\Lang_1$, any two prescribed sets of true letters have the same number of extensions to solutions.
+    In $\Lang_0$ the same holds for any two nonempty sets of true letters.
+\end{corollary}
+
+\begin{proof}
+    Send each solution for the first set to the unique solution for the second set with the same true implications.
+    By Theorem~\ref{thm:classification}, interchanging the sets gives the inverse.
+\end{proof}
+
+\subsection{Two Existence Questions}\label{sec:existence}
+
+It now suffices to consider solutions in which every letter is true.
+For necessity we seek two such solutions with different true implications.
+For implication without Boolean negation, one such solution would already allow us to vary the values of the letters.
+
+\begin{theorem}[Nonuniqueness]\label{thm:main}
+    \begin{enumerate}
+        \item
+        In $\Lang_1$, for each $S\subseteq\Prop$ there are solutions $v,w$ with $S_v=S_w=S$ and $J_v\ne J_w$ \cite[Theorem~3.1]{FengZhang2026}.
+        \item
+        In $\Lang_0$ there is a set $J$ of implications such that for each nonempty $S\subseteq\Prop$ there is a solution $v_S$ with $J_{v_S}=J$ and $S_{v_S}=S$.
+        In particular, there are exactly $2^{\aleph_0}$ solutions in $\Lang_0$.
+    \end{enumerate}
+\end{theorem}
+
+Could we obtain (2) simply by restricting either of the solutions in (1) to $\Lang_0$?
+An implication true in a solution in $\Lang_1$ still passes every test using substitutions in $\Lang_0$.
+The difficulty concerns a false implication.
+All substitutions witnessing its failure might use Boolean negation.
+
+To find such an implication, evaluate a formula classically by reading $\to$ as material implication and $\neg$, when present, as Boolean negation.
+Under this reading $\Box\varphi$ has the same value as $\varphi$.
+A formula without letters has its classical value in every solution, by induction using the fact that substitutions leave it unchanged.
+
+\begin{lemma}\label{lem:classical}
+    For every solution $v$ in either language,
+    $$v(N\Box\varphi)=1\iff\varphi\text{ is classically unsatisfiable}.$$
+    For a solution in $\Lang_0$ the same equivalence holds with $N\varphi$ in place of $N\Box\varphi$.
+\end{lemma}
+
+\begin{proof}
+    A satisfying Boolean assignment gives a substitution $\sigma$ of $\top$ and $\bot$ for letters with $v(\sigma\varphi)=1$.
+    Since $\sigma\varphi$ contains no letters, $v(\Box\sigma\varphi)=1$ as well.
+    Thus, $v(N\varphi)=v(N\Box\varphi)=0$.
+
+    Conversely, if $v(N\Box\varphi)=0$, choose $\sigma$ with $v(\Box\sigma\varphi)=1$.
+    Let $\tau$ replace every letter by $\top$.
+    Then $v(\tau\sigma\varphi)=1$, so the Boolean assignment giving $p$ the classical value of $\tau\sigma p$ satisfies $\varphi$.
+
+    In $\Lang_0$, $v(\eta)=1$ implies $v(\tau\eta)=1$ for this particular $\tau$.
+    This holds for letters and $\bot$, passes through $\wedge$ and $\vee$, and holds for implications by composition.
+    Hence, if $v(N\varphi)=0$, choose $\sigma$ with $v(\sigma\varphi)=1$ and use the same Boolean assignment.
+\end{proof}
+
+Thus, in $\Lang_0$ the formulas $N\varphi$ and $N\Box\varphi$ always have the same value.
+We use this fact with a classically contradictory formula that can be made true by a substitution in $\Lang_1$.
+
+\begin{theorem}[Separation]\label{thm:separation}
+    Let $C:=N(p\wedge N\Box p)$.
+    Every solution in $\Lang_0$ gives $C$ value $1$, and every solution in $\Lang_1$ gives it value $0$.
+    Hence, no solution in $\Lang_1$ restricts to a solution in $\Lang_0$.
+\end{theorem}
+
+\begin{proof}
+    Classically, $p\wedge N\Box p$ is contradictory.
+    Lemma~\ref{lem:classical} therefore gives the assertion for $\Lang_0$.
+
+    Let $v$ be a solution in $\Lang_1$.
+    We need a formula which is true under $v$ but classically unsatisfiable.
+    Let $B:=\neg\Box q$.
+    Replacing $q$ by $\bot$ shows that $v(\Box q)=0$, so $v(B)=1$.
+    Replacing $q$ by $\top$ makes $B$ false, so $v(\Box B)=0$.
+    Consequently, $D:=B\wedge\neg\Box B$ has value $1$ under $v$.
+    Classically $D$ is contradictory, whence $v(N\Box D)=1$ by Lemma~\ref{lem:classical}.
+    The substitution $p\mapsto D$ now witnesses $v(C)=0$.
+\end{proof}
+
+The formula $C$ is itself an implication.
+Thus, even the true implications in the smaller language cannot be obtained by restricting the true implications of a solution in the larger one.
+We need a way of constructing $J_v$ that works separately in each language.
+Section~\ref{sec:representation} gives such a method.
+We shall use it in Section~\ref{sec:modal} for part (1) and in Sections~\ref{sec:implication} and~\ref{sec:supports} for part (2).

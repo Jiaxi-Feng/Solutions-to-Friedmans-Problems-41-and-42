@@ -1,0 +1,61 @@
+\begingroup
+\centering
+\definecolor{truthink}{RGB}{174,73,11}
+\begin{tikzpicture}[
+    x=1cm,y=1cm,font=\small,
+    dot/.style={circle,inner sep=0pt,minimum size=3.9pt,fill=black,outer sep=.55pt},
+    rel/.style={-{Stealth[length=3.8pt,width=3.2pt]},line width=.53pt},
+    mutual/.style={{Stealth[length=3.8pt,width=3.2pt]}-{Stealth[length=3.8pt,width=3.2pt]},line width=.53pt},
+    pair/.style={ellipse,draw=diagramblue,line width=.6pt,fill=diagramblue!6,inner sep=0pt,minimum height=7mm,minimum width=23mm},
+    lit/.style={draw=truthink,line width=.9pt,fill=orange!19},
+    ann/.style={inner sep=1.5pt},
+    base/.style={text=diagramblue,inner sep=1pt},
+    rule/.style={draw=black!21,line width=.36pt}
+]
+    \draw[rule] (2.05,-.57) -- (2.05,2.94);
+    \draw[rule] (7.21,-.57) -- (7.21,2.94);
+    \begin{scope}
+        \node[dot] (a) at (-1.03,.32) {};
+        \node[dot] (b) at (1.03,.32) {};
+        \node[dot] (d) at (0,2.25) {};
+        \draw[semithick] (a) -- (d) -- (b);
+        \node[below=2pt of a] {$a$};
+        \node[below=2pt of b] {$b$};
+        \node[above=2pt of d] {$d$};
+        \node[base] at (0,-1.04) {$K$};
+    \end{scope}
+    \begin{scope}[xshift=4.63cm]
+        \node[dot] (whole) at (0,.13) {};
+        \node[dot] (both) at (0,1.38) {};
+        \node[dot] (onlya) at (-1.12,2.62) {};
+        \node[dot] (onlyb) at (1.12,2.62) {};
+        \draw[rel] (whole) -- (both);
+        \draw[rel] (both) -- (onlya);
+        \draw[rel] (both) -- (onlyb);
+        \node[below=3pt of whole] {$K=\dn d$};
+        \node[right=3pt of both] {$E=\{a,b\}$};
+        \node[left=3pt of onlya] {$\{a\}$};
+        \node[right=3pt of onlyb] {$\{b\}$};
+        \node[base] at (0,-1.04) {$(\Idl^+(K),\supseteq)$};
+    \end{scope}
+    \begin{scope}[xshift=10.0cm]
+        \node[pair,minimum width=33mm] at (0,.13) {};
+        \node[dot] (r) at (-1.02,.13) {};
+        \node[dot] (s) at (1.02,.13) {};
+        \node[dot] (u) at (0,1.38) {};
+        \node[dot] (ea) at (-1.12,2.62) {};
+        \node[dot] (eb) at (1.12,2.62) {};
+        \draw[mutual] (r) -- (s);
+        \draw[rel] (r) -- (u);
+        \draw[rel] (s) -- (u);
+        \draw[rel] (u) -- (ea);
+        \draw[rel] (u) -- (eb);
+        \node[left=3pt of ea] {$e_a$};
+        \node[right=3pt of eb] {$e_b$};
+        \node[right=3pt of u] {$u=o_E$};
+        \node[below=9pt of r] {$r=o_K$};
+        \node[below=9pt of s] {$s=s_d$};
+        \node[base] at (0,-1.04) {$\F_K$};
+    \end{scope}
+\end{tikzpicture}\par
+\endgroup

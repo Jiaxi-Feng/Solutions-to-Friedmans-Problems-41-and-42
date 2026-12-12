@@ -1,0 +1,65 @@
+\begin{center}
+    \begin{minipage}[c]{.63\linewidth}
+        \centering
+        \resizebox{.9\linewidth}{!}{%
+            \begin{tikzpicture}[x=1cm,y=.85cm,font=\scriptsize,
+                frame arrow/.style={edge,draw=black!65},
+                marked arrow/.style={edge,draw=diagramblue},
+                truth label/.style={inner sep=1pt}
+            ]
+                \node[point] (root) at (0,0) {};
+                \node[point] (a) at (-3.15,1.35) {};
+                \node[point] (b) at (3.15,1.35) {};
+                \node[point] (c) at (0,2.65) {};
+                \node[cluster,minimum width=30mm] (kone) at (-3.15,2.65) {};
+                \node[point] (konezero) at ([xshift=-8mm]kone.center) {};
+                \node[point] (koneone) at ([xshift=8mm]kone.center) {};
+                \node[cluster,draw=black!55,fill=black!3,minimum width=30mm] (ktwo) at (3.15,2.65) {};
+                \node[point] (ktwozero) at ([xshift=-8mm]ktwo.center) {};
+                \node[point] (ktwoone) at ([xshift=8mm]ktwo.center) {};
+                \node[point] (eone) at (-3.15,4.4) {};
+                \node[point] (etwo) at (3.15,4.4) {};
+            %
+                \draw[frame arrow] (root) -- (a);
+                \draw[frame arrow] (root) -- (b);
+                \draw[frame arrow] (a) -- (kone);
+                \draw[frame arrow] (a) -- (c);
+                \draw[frame arrow] (b) -- (ktwo);
+                \draw[frame arrow] (b) -- (c);
+                \draw[frame arrow] (c) -- (eone);
+                \draw[frame arrow] (c) -- (etwo);
+                \draw[marked arrow] (kone) -- (eone);
+                \draw[frame arrow] (ktwo) -- (etwo);
+            %
+                \node[truth label,below=4pt of root] {$(0,0):\varnothing$};
+                \node[truth label,left=5pt of a] {$(0,1):\varnothing$};
+                \node[truth label,right=5pt of b] {$(1,0):\varnothing$};
+                \node[truth label,below=10pt of c] {$(1,1):\varnothing$};
+                \node[truth label,above=5pt of eone] {$\vec{2}_1^+:\{s\}$};
+                \node[truth label,above=5pt of etwo] {$\vec{2}_2^+:\varnothing$};
+                \node[truth label,left=4pt of kone] {$K_1$};
+                \node[truth label,above=3.4mm of konezero] {$k_1^0:\varnothing$};
+                \node[truth label,above=3.4mm of koneone] {$k_1^1:\{q\}$};
+                \node[truth label,right=4pt of ktwo] {$K_2$};
+                \node[truth label,above=3.4mm of ktwozero] {$k_2^0:\varnothing$};
+                \node[truth label,above=3.4mm of ktwoone] {$k_2^1:\varnothing$};
+                \node[font=\small,below=16pt of root] {$\D_2$};
+            \end{tikzpicture}%
+        }
+    \end{minipage}\hfill
+    \begin{minipage}[c]{.34\linewidth}
+        \centering
+        \small
+        \setlength{\tabcolsep}{4pt}
+        \renewcommand{\arraystretch}{1.12}
+        \begin{tabular}{@{}lcccc@{}}
+            \toprule
+            Point & $q$ & $\Box\neg q$ & $F(q)$ & $H(F(q))$ \\
+            \midrule
+            $k_1^0$ & $0$ & $0$ & $0$ & $1$ \\
+            $k_1^1$ & $1$ & $0$ & $1$ & $1$ \\
+            $\vec{2}_1^+$ & $0$ & $1$ & $1$ & $1$ \\
+            \bottomrule
+        \end{tabular}
+    \end{minipage}
+\end{center}

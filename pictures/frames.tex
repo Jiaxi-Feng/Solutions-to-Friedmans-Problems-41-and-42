@@ -1,0 +1,138 @@
+\begingroup
+    \centering
+    \pgfdeclarelayer{yframeedges}
+    \pgfsetlayers{yframeedges,main}
+    \begin{tikzpicture}[x=.85cm,y=.72cm,font=\fontsize{6.5}{7.5}\selectfont,
+        vector point/.style={fill=white,inner sep=.6pt,outer sep=.4pt,text=black!75},
+        cone point/.style={vector point,text=diagramblue},
+        comparison point/.style={vector point,text=orange!85!black,draw=orange!85!black,fill=orange!5,rounded corners=2pt},
+        frame arrow/.style={-{Stealth[length=2.2pt]},line width=.3pt,draw=gray!55},
+        cone arrow/.style={-{Stealth[length=2.6pt]},line width=.65pt,draw=diagramblue}
+    ]
+        \begin{scope}[xshift=-4.7cm]
+            \node[cone point] (axis-end) at (0,5) {$(1)$};
+            \node[draw=gray!75,fill=white,ellipse,minimum width=8mm,minimum height=4mm,inner sep=0pt] (axis-cluster) at (0,1.7) {};
+            \fill ([xshift=-1.4mm]axis-cluster.center) circle[radius=.9pt];
+            \fill ([xshift=1.4mm]axis-cluster.center) circle[radius=.9pt];
+            \node[below=2pt of axis-cluster,align=center,inner sep=.4pt] {$K_1$\\$(0)$};
+            \begin{pgfonlayer}{yframeedges}
+                \draw[frame arrow] (axis-cluster) -- (axis-end);
+            \end{pgfonlayer}
+            \node[font=\small] at (0,-1) {$\D_1$};
+        \end{scope}
+        \node[vector point] (d000) at (0,0) {$(0,0,0)$};
+        \node[vector point] (d001) at (-1.8,1.25) {$(0,0,1)$};
+        \node[vector point] (d010) at (0,1.25) {$(0,1,0)$};
+        \node[vector point] (d100) at (1.8,1.25) {$(1,0,0)$};
+        \node[vector point] (d002) at (-3.6,2.5) {$(0,0,2)$};
+        \node[comparison point] (d011) at (-1.8,2.5) {$(0,1,1)$};
+        \node[vector point] (d020) at (-0.6,2.5) {$(0,2,0)$};
+        \node[vector point] (d110) at (0.6,2.5) {$(1,1,0)$};
+        \node[comparison point] (d101) at (1.8,2.5) {$(1,0,1)$};
+        \node[vector point] (d200) at (3.6,2.5) {$(2,0,0)$};
+        \node[vector point] (d012) at (-3.6,3.75) {$(0,1,2)$};
+        \node[vector point] (d021) at (-2.4,3.75) {$(0,2,1)$};
+        \node[vector point] (d102) at (-1.2,3.75) {$(1,0,2)$};
+        \node[cone point] (d111) at (0,3.75) {$(1,1,1)$};
+        \node[vector point] (d120) at (1.2,3.75) {$(1,2,0)$};
+        \node[vector point] (d201) at (2.4,3.75) {$(2,0,1)$};
+        \node[vector point] (d210) at (3.6,3.75) {$(2,1,0)$};
+        \node[draw=gray!75,fill=white,ellipse,minimum width=8mm,minimum height=4mm,inner sep=0pt] (d022) at (-3.6,5) {};
+        \fill ([xshift=-1.4mm]d022.center) circle[radius=.9pt];
+        \fill ([xshift=1.4mm]d022.center) circle[radius=.9pt];
+        \node[above=1pt of d022,fill=white,inner sep=.4pt] {$K_1$};
+        \node[below=1pt of d022,fill=white,inner sep=.4pt] {$(0,2,2)$};
+        \node[cone point] (d112) at (-2.1,5) {$(1,1,2)$};
+        \node[cone point] (d121) at (-0.7,5) {$(1,2,1)$};
+        \node[draw=gray!75,fill=white,ellipse,minimum width=8mm,minimum height=4mm,inner sep=0pt] (d202) at (0.7,5) {};
+        \fill ([xshift=-1.4mm]d202.center) circle[radius=.9pt];
+        \fill ([xshift=1.4mm]d202.center) circle[radius=.9pt];
+        \node[above=1pt of d202,fill=white,inner sep=.4pt] {$K_2$};
+        \node[below=1pt of d202,xshift=-3mm,fill=white,inner sep=.4pt] {$(2,0,2)$};
+        \node[cone point] (d211) at (2.1,5) {$(2,1,1)$};
+        \node[draw=gray!75,fill=white,ellipse,minimum width=8mm,minimum height=4mm,inner sep=0pt] (d220) at (3.6,5) {};
+        \fill ([xshift=-1.4mm]d220.center) circle[radius=.9pt];
+        \fill ([xshift=1.4mm]d220.center) circle[radius=.9pt];
+        \node[above=1pt of d220,fill=white,inner sep=.4pt] {$K_3$};
+        \node[below=1pt of d220,fill=white,inner sep=.4pt] {$(2,2,0)$};
+        \node[cone point] (d122) at (-2.2,6.25) {$(1,2,2)$};
+        \node[cone point] (d212) at (0,6.25) {$(2,1,2)$};
+        \node[cone point] (d221) at (2.2,6.25) {$(2,2,1)$};
+        \begin{pgfonlayer}{yframeedges}
+            \draw[frame arrow] (d000) -- (d100);
+            \draw[frame arrow] (d000) -- (d010);
+            \draw[frame arrow] (d000) -- (d001);
+            \draw[frame arrow] (d001) -- (d101);
+            \draw[frame arrow] (d001) -- (d011);
+            \draw[frame arrow] (d001) -- (d002);
+            \draw[frame arrow] (d002) -- (d102);
+            \draw[frame arrow] (d002) -- (d012);
+            \draw[frame arrow] (d010) -- (d110);
+            \draw[frame arrow] (d010) -- (d020);
+            \draw[frame arrow] (d010) -- (d011);
+            \draw[frame arrow] (d011) -- (d111);
+            \draw[frame arrow] (d011) -- (d021);
+            \draw[frame arrow] (d011) -- (d012);
+            \draw[frame arrow] (d012) -- (d112);
+            \draw[frame arrow] (d012) -- (d022);
+            \draw[frame arrow] (d020) -- (d120);
+            \draw[frame arrow] (d020) -- (d021);
+            \draw[frame arrow] (d021) -- (d121);
+            \draw[frame arrow] (d021) -- (d022);
+            \draw[frame arrow] (d022) -- (d122);
+            \draw[frame arrow] (d100) -- (d200);
+            \draw[frame arrow] (d100) -- (d110);
+            \draw[frame arrow] (d100) -- (d101);
+            \draw[frame arrow] (d101) -- (d201);
+            \draw[frame arrow] (d101) -- (d111);
+            \draw[frame arrow] (d101) -- (d102);
+            \draw[frame arrow] (d102) -- (d202);
+            \draw[frame arrow] (d102) -- (d112);
+            \draw[frame arrow] (d110) -- (d210);
+            \draw[frame arrow] (d110) -- (d120);
+            \draw[frame arrow] (d110) -- (d111);
+            \draw[cone arrow] (d111) -- (d211);
+            \draw[cone arrow] (d111) -- (d121);
+            \draw[cone arrow] (d111) -- (d112);
+            \draw[cone arrow] (d112) -- (d212);
+            \draw[cone arrow] (d112) -- (d122);
+            \draw[frame arrow] (d120) -- (d220);
+            \draw[frame arrow] (d120) -- (d121);
+            \draw[cone arrow] (d121) -- (d221);
+            \draw[cone arrow] (d121) -- (d122);
+            \draw[frame arrow] (d200) -- (d210);
+            \draw[frame arrow] (d200) -- (d201);
+            \draw[frame arrow] (d201) -- (d211);
+            \draw[frame arrow] (d201) -- (d202);
+            \draw[frame arrow] (d202) -- (d212);
+            \draw[frame arrow] (d210) -- (d220);
+            \draw[frame arrow] (d210) -- (d211);
+            \draw[cone arrow] (d211) -- (d221);
+            \draw[cone arrow] (d211) -- (d212);
+            \draw[frame arrow] (d220) -- (d221);
+        \end{pgfonlayer}
+        \node[font=\small] at (0,-1) {$\D_3$};
+        \begin{scope}[xshift=6.9cm]
+            \node[cone point,align=center,font=\fontsize{7.5}{8.5}\selectfont] (m123) at (0,0) {$\{1,2,3\}$\\{\color{gray!75}\fontsize{6.5}{7.5}\selectfont$(1,1,1)$}};
+            \node[cone point,align=center,font=\fontsize{7.5}{8.5}\selectfont] (m12) at (-2,3.125) {$\{1,2\}$\\{\color{gray!75}\fontsize{6.5}{7.5}\selectfont$(1,1,2)$}};
+            \node[cone point,align=center,font=\fontsize{7.5}{8.5}\selectfont] (m13) at (0,3.125) {$\{1,3\}$\\{\color{gray!75}\fontsize{6.5}{7.5}\selectfont$(1,2,1)$}};
+            \node[cone point,align=center,font=\fontsize{7.5}{8.5}\selectfont] (m23) at (2,3.125) {$\{2,3\}$\\{\color{gray!75}\fontsize{6.5}{7.5}\selectfont$(2,1,1)$}};
+            \node[cone point,align=center,font=\fontsize{7.5}{8.5}\selectfont] (m1) at (-2.4,6.25) {$\{1\}$\\{\color{gray!75}\fontsize{6.5}{7.5}\selectfont$(1,2,2)$}};
+            \node[cone point,align=center,font=\fontsize{7.5}{8.5}\selectfont] (m2) at (0,6.25) {$\{2\}$\\{\color{gray!75}\fontsize{6.5}{7.5}\selectfont$(2,1,2)$}};
+            \node[cone point,align=center,font=\fontsize{7.5}{8.5}\selectfont] (m3) at (2.4,6.25) {$\{3\}$\\{\color{gray!75}\fontsize{6.5}{7.5}\selectfont$(2,2,1)$}};
+            \begin{pgfonlayer}{yframeedges}
+                \draw[cone arrow] (m123) -- (m23);
+                \draw[cone arrow] (m123) -- (m13);
+                \draw[cone arrow] (m123) -- (m12);
+                \draw[cone arrow] (m12) -- (m2);
+                \draw[cone arrow] (m12) -- (m1);
+                \draw[cone arrow] (m13) -- (m3);
+                \draw[cone arrow] (m13) -- (m1);
+                \draw[cone arrow] (m23) -- (m3);
+                \draw[cone arrow] (m23) -- (m2);
+            \end{pgfonlayer}
+            \node[font=\small] at (0,-1) {$\M_3$};
+        \end{scope}
+    \end{tikzpicture}
+    \par
+\endgroup
