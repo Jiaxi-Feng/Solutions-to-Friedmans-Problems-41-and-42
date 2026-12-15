@@ -41,7 +41,7 @@ To do so, we replace each letter by a formula describing the points at which the
 Without Boolean negation we cannot always describe the individual points.
 We therefore restrict the sets of points at which a letter may be true so that each such set can still be described by a formula.
 
-We obtain two nonuniqueness results.
+We claim to have resolved the nonuniqueness questions left open in Friedman's Problems~41 and~42.
 First, under Friedman's four conditions we can keep every implication fixed and choose any nonempty set of letters to be true.
 This gives continuum many solutions, each of which omits an intuitionistic theorem.
 Second, for substitutional necessity we can fix the truth value of every letter and still obtain two assignments that disagree on whether Grzegorczyk's formula is necessary.
@@ -53,13 +53,14 @@ Section~\ref{sec:representation} gives a criterion for a class of finite models 
 We apply it first to necessity in Section~\ref{sec:modal} and then to implication without Boolean negation in Sections~\ref{sec:implication} and~\ref{sec:supports}.
 
 \paragraph{History of the proofs and use of ChatGPT.}
-We first obtained the result on necessity.
+We solved Problem~42 in collaboration with GPT-5.6 Sol on September~13, 2026.
 In comparing the frames for $\mathsf{S4MSub}$ and $\mathsf{Med}$, we considered keeping the endpoints and placing a pair of mutually accessible points immediately below each endpoint.
 Such a pair would allow Grzegorczyk's formula to fail.
 We suggested this idea to GPT-5.6 Sol, which worked out the doubled frames and the main arguments of the proof in about fifty minutes.
-We wrote the first report on the evening of September~13, 2026, revised it on September~27, and made a substantial revision on December~7.
+We wrote the first report that evening, revised it on September~27, and made a substantial revision on December~7.
 
 For implication, Hexuan Zhang first asked whether Medvedev's logic was unique among structurally complete intermediate logics with the disjunction property.
 He proposed several modifications of Medvedev frames and explored them with GPT-6.2 Astra for about five hours without finding a solution.
 That approach assumed closure under uniform substitution from the outset and thus excluded the solutions we construct here.
-Working independently with GPT-6.3 Astra, Jiaxi Feng obtained the nonuniqueness result for Friedman's four stated conditions on December~12, 2026.
+On December~12, 2026, Jiaxi Feng asked GPT-6.3 Astra about Problem~41 in a separate investigation.
+Both the new idea and the solution under Friedman's four stated conditions came entirely from GPT-6.3 Astra.
