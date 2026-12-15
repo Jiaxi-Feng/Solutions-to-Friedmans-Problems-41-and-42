@@ -2,7 +2,7 @@
 
 **Jiaxi Feng and Hexuan Zhang**
 
-[Read the paper (PDF)](Friedman-41-and-42.pdf) · [LaTeX source](main.tex)
+[LaTeX source](main.tex)
 
 We claim to have resolved the nonuniqueness questions left open in Friedman's Problems 41 and 42.
 
